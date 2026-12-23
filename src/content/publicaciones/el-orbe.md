@@ -3,10 +3,12 @@ tipo: narrativa
 titulo: "El orbe"
 autor: "Andrés González Galante"
 fecha: 2023-05-30
-resumen: "Un cuento sobre una reunión universitaria, un brujo que aparece de la nada con un orbe en la nariz, un poodle dormido a los pies del narrador y la presencia inquietante de un alquimista escondido en un zapato."
+resumen: '"El brujo apareció de un momento a otro en una esquina de la habitación". Así comienza este cuento con un aura de lo oculto.'
 portada: "/images/uploads/portada-el-orbe.jpg"
 wordCount: 1300
 ---
+
+![Ilustración de Amaranta Sánchez](/images/uploads/b8f2fc_214a4b03c1d343089a0a833617ed933f~mv2.jpeg)
 
 El brujo apareció de un momento a otro en una esquina de la habitación. La música dejó de sonar y yo todavía quería otra cerveza. El brujo miraba hacia arriba y sostenía el orbe con la punta de la nariz. Nadie lo esperaba, que yo supiera, pero nadie pareció molestarse. El orbe iluminaba la habitación con una luz tenue y acuosa mientras la perra poodle, recostada en mis pies, no dejaba de jadear.
 

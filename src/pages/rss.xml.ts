@@ -11,7 +11,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: "Revista Micelio",
     description:
-      "Ensayos, narrativas, poesía, traducciones y reseñas de Revista Micelio.",
+      "Revista Micelio es un proyecto editorial colombiano dedicado a la exploración de historias y figuras más-que-humanas.",
     site,
     items: posts.map((post) => ({
       title: post.data.titulo,

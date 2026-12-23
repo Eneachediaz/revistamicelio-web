@@ -3,7 +3,7 @@ tipo: entrevista
 titulo: "Escuchar al fantasma"
 autor: "Juan Salazar Piedrahita"
 fecha: 2024-04-20
-resumen: "Una conversación escrita con Elena Villamil, hortelana urbana bogotana de 68 años, sobre los fantasmas de su jardín, su huerto y su memoria, tejida con la del autor, Juan Salazar Piedrahita."
+resumen: "Una conversación entre Juan Salazar Piedrahita y Elena Villamil"
 portada: "/images/uploads/portada-escuchar-al-fantasma.jpg"
 wordCount: 3300
 ---
@@ -186,4 +186,4 @@ Elena Villamil tiene 68 años. Nació un jueves, entre las 8:30 y las 9:30 de la
 
 ### Fotografía y texto por [Juan Salazar Piedrahita](https://ladiligencialibros.com/book-author/juan-salazar-piedrahita/)
 
-Juan Salazar Piedrahita (Cali, 1991) es Periodista. Ha colaborado en distintos medios periodísticos: Jot Down, Altaïr, The Clinic, Bacánika y Pesquisa. En 2015 ganó el Premio Nacional de Periodismo Simón Bolívar. *La Perseverancia* es su primer libro.
+Juan Salazar Piedrahita (Cali, 1991) es Periodista. Ha colaborado en distintos medios periodísticos: Jot Down, Altaïr, The Clinic, Bacánika y Pesquisa. En 2015 ganó el Premio Nacional de Periodismo Simón Bolívar. [*La Perseverancia*](https://ladiligencialibros.com/producto/la-perseverancia/) es su primer libro.

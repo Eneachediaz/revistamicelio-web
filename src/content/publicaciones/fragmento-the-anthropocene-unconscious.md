@@ -3,10 +3,10 @@ tipo: traduccion
 titulo: "Fragmento: The Anthropocene Unconscious"
 autor: "Nicolás Hernández Díaz"
 fecha: 2023-07-16
-resumen: "Traducción de un fragmento del libro de Mark Bould sobre el futuro de la crisis climática, las extinciones y los fantasmas que pueblan el Antropoceno."
+resumen: "Una traducción de un fragmento de The Anthropocene Unconscious (2021), un libro que nos invita a pensar el futuro al calor del antropoceno."
 portada: "/images/uploads/portada-fragmento-the-anthropocene-unconscious.jpg"
 original: "https://www.versobooks.com/products/2588-the-anthropocene-unconscious"
-derechos: "Texto de Mark Bould (2021) publicado por Verso Books. Traducción al español de Nicolás Hernández-Díaz publicada con permiso del autor y del comité editorial de Revista Micelio."
+derechos: "Texto de Mark Bould (2021), publicado por Verso Books. Traducción al español de Nicolás Hernández-Díaz."
 ---
 
 ### Mark Bould

@@ -20,7 +20,6 @@ Portal editorial de **Revista Micelio** migrado de Wix a un stack Jamstack de c�
 | Listas | `/listas` y `/listas/[categoria]` | `listas` |
 | Sub-listas | `/listas/[categoria]/[subtema]` | `subtemas` |
 | Convocatoria | `/convocatoria` | `pages` |
-| Bibliografía del sitio | `/creditos` | `creditos` |
 | Panel editorial | `/admin` | — (Sveltia) |
 
 ## Requisitos

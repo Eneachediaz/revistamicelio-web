@@ -3,7 +3,7 @@ tipo: entrevista
 titulo: "Lo sublime andino: una conversación con el fotógrafo David Cossio"
 autor: "Micelio Revista"
 fecha: 2022-09-01
-resumen: "Entrevista con el fotógrafo colombiano establecido en Chile, cuyo trabajo recorre la Cordillera de los Andes y reflexiona sobre la experiencia sublime del paisaje."
+resumen: "Conversamos con David Cossio sobre su obra y sus viajes."
 portada: "/images/uploads/portada-david-cossio.jpg"
 wordCount: 1200
 ---

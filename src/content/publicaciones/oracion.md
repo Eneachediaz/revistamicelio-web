@@ -3,7 +3,7 @@ tipo: poesia
 titulo: "Oración"
 autor: "Yuleisy Cruz Lezcano"
 fecha: 2024-11-07
-resumen: "Un poema que invoca al jardín, a los insectos y a la tierra como una plegaria sensual y entregada."
+resumen: "Un poema-jardín"
 portada: "/images/uploads/portada-oracion.jpg"
 paginas: 1
 ---
@@ -58,13 +58,13 @@ quiero morir entre sus
 
 brazos.
 
-<!-- TODO: imagen faltante. Ilustración de María M.
-     URL original: /images/uploads/b8f2fc_4c9121c48f6740c19aff34cbe0660c37~mv2.jpeg
-     Subir a public/images/uploads/ y reemplazar este comentario. -->
+![Ilustración de María M](/images/uploads/b8f2fc_4c9121c48f6740c19aff34cbe0660c37~mv2.jpeg)
 
 ### Ilustración por [María M](https://www.instagram.com/maria.ms.tt/)S
 
 ### Poema por Yuleisy Cruz Lezcano
+
+![Retrato de Yuleisy Cruz Lezcano](/images/uploads/retrato-yuleisy-cruz-lezcano.jpg)
 
 Yuleisy Cruz Lezcano nació en la isla de Cuba el 13 marzo de 1973, vive en Marzabotto (Bolonia; Italia). La poeta emigró a Italia a la edad de 18 años, estudió en la Universidad de Bolonia y consiguió el título en "Ciencias enfermeristicas y obstetricia" consiguió, además, un segundo título en "Ciencias biológicas". Trabaja en la salud pública.
 

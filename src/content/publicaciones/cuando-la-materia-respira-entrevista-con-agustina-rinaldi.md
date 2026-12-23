@@ -4,50 +4,94 @@ titulo: "Cuando la materia respira: entrevista con Agustina Rinaldi"
 autor: "Candelaria Penido"
 fecha: 2025-12-30
 resumen: "Un diálogo sobre la agencia de la materia, la vitalidad de lo que nos rodea y el arte como laboratorio ético."
-portada: "/images/uploads/portada-collage-violet.jpg"
-wordCount: 947
+portada: "/images/uploads/portada-cuando-la-materia-respira-entrevista-con-agustina-rinaldi.jpg"
+wordCount: 1350
 ---
 
-*Agustina Rinaldi es artista visual e investigadora argentina. Trabaja en la intersección entre prácticas ecológicas, pensamiento del decrecimiento y experimentación con materiales no industriales. La siguiente entrevista fue realizada por videollamada en noviembre de 2025.*
+![Agustina Rinaldi en la exposición El problema de los tres cuerpos](/images/uploads/b8f2fc_55e2c9d3539947aaae321e783e72887d~mv2.jpg)
 
----
+Agustina Rinaldi en la exposición *El problema de los tres cuerpos*
 
-**Candelaria Penido:** Quisiera empezar por el título que le pusiste a tu última muestra: *Respiración de la materia*. ¿De dónde viene esa respiración?
+Entre hongos que laten, flores vigiladas por humanos vigilados y líquidos que murmuran, [*El problema de los tres cuerpos*](https://www.infobae.com/cultura/2025/07/05/fundacion-andreani-inaugura-temporada-con-arte-ciencia-y-tecnologia-en-una-viaje-hacia-la-sensibilidad/) [—curada por Agustina Rinaldi en Fundación Andreani—](https://www.infobae.com/cultura/2025/07/05/fundacion-andreani-inaugura-temporada-con-arte-ciencia-y-tecnologia-en-una-viaje-hacia-la-sensibilidad/) ensaya otros equilibrios posibles entre lo humano y lo no humano. Un diálogo sobre la agencia de la materia, la vitalidad de lo que nos rodea y el arte como laboratorio ético.
 
-**Agustina Rinaldi:** Viene de un momento muy concreto. Estaba trabajando con arcillas locales —arcillas que recojo yo misma del río—, y noté algo que la literatura científica ya documenta: que las arcillas tienen una microestructura que se expande y se contrae con la humedad. Literalmente respiran. Yo estaba en el taller, una noche de julio, y las piezas que había modelado al sol de la tarde, cuando entré a la madrugada, habían cambiado. Habían *movido* sus formas. No es animismo: es geología.
+*El problema de los tres cuerpos*, la exposición de arte contemporáneo curada por Agustina Rinaldi inaugura una nueva edición del ciclo *Desafíos* en Fundación Andreani (Buenos Aires, Argentina) —un programa que invita cada año a un curador joven a incorporar una investigación en curso. En esta ocasión, el eje es el posthumanismo y los nuevos materialismos, un campo teórico y sensible que cuestiona la centralidad del ser humano y propone otras formas de coexistencia entre lo vivo, lo artificial y lo mineral.
 
-**CP:** Y sin embargo tu trabajo se lee desde otros lugares también. Hay quien lo vincula con el *new materialismo* de Jane Bennett, o con Donna Haraway.
+En la sala, tres instalaciones orbitan un mismo eje: una escultura de micelio, flores hipervigiladas y un sistema líquido autopoiético. Tres cuerpos que se atraen y se desvían, agencias que ponen en crisis la idea de control. Participan los artistas Ángel Salazar, Julieta Tarruabella y Lena Becerra. Salazar trabaja con el hongo *Pleurotus ostreatus* —también conocido como hongo ostra—, cultivando esculturas vivas que evolucionan a lo largo de la muestra. Tarruabella explora los vínculos entre lo orgánico y lo sintético en una instalación donde flores naturales conviven con cámaras de vigilancia y monitores que observan tanto a las plantas como a los visitantes. Becerra, por su parte, compone un ecosistema líquido y sonoro que se altera con el paso del tiempo, una entidad acuosa que genera vida microscópica en su interior.
 
-**AR:** Sí, y con Merleau-Ponty, aunque parezca raro. Merleau-Ponty dijo algo que me parece crucial: que la piel no es lo que separa al cuerpo del mundo, sino lo que los pone en contacto. Cuando trabajo con pigmentos, con tierra, con ceniza, no estoy representando la materia: estoy *siendo* materia en otro arreglo. No hay una distancia estética: hay una continuidad.
+Charlamos con la curadora sobre las derivas de esta investigación, la materia como protagonista y el papel del arte frente a un presente cada vez más biotecnológico.
 
-**CP:** En tu muestra hay piezas que se degradan con el tiempo. Algunas están hechas con azúcares y sales que, expuestas al aire, lentamente se cristalizan y se rompen. Eso rompe con la lógica del objeto de arte como mercancía.
+### Ensayar otros equilibrios posibles entre lo humano y lo no humano
 
-**AR:** Totalmente. Si la pieza se destruye, no se puede vender. Y está bien. El arte que a mí me interesa es un arte que *acompaña* procesos, no que los congela. Una obra de arte no es un objeto: es un evento. Y un evento tiene su duración. Algunas de mis piezas duran seis meses; otras, dos semanas. Algunas ya no existen y eso no me preocupa. Me importa más el tipo de atención que esas piezas le exigieron al espectador: una atención al cambio, a la pérdida, a la transitoriedad.
+#### —¿Qué significa para vos hablar de posthumanismo en arte contemporáneo?
 
-**CP:** ¿Cómo te ubicas frente al debate de la sustentabilidad? Porque una podría argumentar que el arte, en términos de huella de carbono, es casi irrelevante.
+Hace varios años que vengo investigando el campo de los posthumanismos, primero desde una curiosidad muy personal. Siempre comienzo desde ahí: una investigación hacia adentro, casi íntima, que después se abre a la práctica curatorial. En este caso, la invitación de Fundación Andreani fue una oportunidad única que permitió trasladar al espacio expositivo una línea de pensamiento.
 
-**AR:** Es un argumento legítimo, pero a mí me interesa más la pregunta ética que la pregunta cuantitativa. ¿Qué tipo de relación con la materia estoy construyendo? ¿Estoy extrayendo, o estoy cultivando? ¿Estoy acumulando, o estoy participando? La huella de carbono del taller es lo que es. La pregunta más grande es si mi práctica refuerza o deshace la fantasía de que los humanos estamos separados del mundo que habitamos.
+En el programa, primero convocan al curador y éste convoca a los artistas. Elegí personas con las que ya había trabajado o seguía de cerca, porque sabía que en sus prácticas había una relación con lo que me interesaba tratar. Quería que la exposición funcione como un ensayo, una prueba para imaginar otros vínculos posibles entre lo humano y lo no humano. Los museos, las galerías, los espacios de arte pueden ser laboratorios para ensayar otros imaginarios.
 
-**CP:** Ahí aparece Anna Tsing con sus *setas de fin del mundo*. El hongo que crece en la ruina, que sólo aparece en un paisaje destruido.
+### La materia tiene memoria, agencia y deseo
 
-**AR:** Tsing me parece una autora fundamental. Su idea del *precarity* como condición compartida —no como lástima— cambia todo. Si lo precario no es lo que les pasa a los otros, sino la condición general de la vida en el Antropoceno, entonces la ética no puede basarse en la seguridad de un sujeto ya constituido. Tiene que basarse en la exposición.
+#### —Mencionás los “nuevos materialismos”, aunque decís que no son tan nuevos. ¿Por qué te interesa retomarlos hoy?
 
-**CP:** ¿Y cómo se traduce eso en una pieza concreta?
+Es verdad, no lo son. Desde antes de Cristo, filósofos como Tito Lucrecio Caro ya reflexionaban sobre el mundo material. Pero en los últimos años este campo se reavivó, sobre todo a partir de pensadoras feministas que trabajan la relación entre ciencia, organismos y cultura.
 
-**AR:** Te cuento la última. Para una muestra en Córdoba, recogí hojas caídas en el parque después de una tormenta fuerte. Las hojas estaban literalmente empapadas de partículas, de historia, de contaminación. Las embebí en cera de abeja local, porque la cera es un material que las abejas producen para *resguardar* lo que entra a la colmena. Es un gesto casi ritual: resguardar lo que parece desecho, sin domesticarlo. Las piezas que hice con esas hojas se llaman *Archivo de lo que cae*. Son archivos frágiles. No es arte que sobreviva al tiempo: es arte que se sostiene mientras el tiempo lo permite.
+Hoy entendemos que no es algo pasivo ni moldeable solo por los humanos, sino que posee agencia, memoria, potencia. Cada elemento guarda en sí misma la historia del planeta. La exhibición pone en escena esa vitalidad.
 
-**CP:** Hablemos del taller como espacio. Hay algo muy concreto, muy situado, en cómo describes tu trabajo.
+El posthumanismo no propone borrar lo humano, sino desplazarlo: mirarlo desde otra escala, compartir el centro. Esa mirada me resulta profundamente ética, porque nos obliga a pensar en comunidad con lo otro.
 
-**AR:** Sí. Yo no trabajo en un estudio neutro. Trabajo en un galpón en las afueras de Rosario, en un terreno que comparto con un vecino que cultiva. Mis procesos de trabajo dependen de la estación, de la lluvia, de la disponibilidad de los materiales locales. Cuando no hay arcilla, no hay piezas. Cuando la cera escasea, no hay piezas. Es una práctica de la atención a lo disponible, no del catálogo infinito.
+### Tres entes orbitando una misma pregunta
 
-**CP:** Eso resuena con lo que Eduardo Kohn llama *un anthropologie beyond the human* y con el trabajo de Anna Lowenhaupt Tsing sobre las *arts of noticing*.
+#### —El título, *El problema de los tres cuerpos*, tiene resonancias de la física y del movimiento. ¿Por qué lo elegiste?
 
-**AR:** Absolutamente. Kohn me parece lúcido al señalar que toda vida es semiosis, es decir, es interpretación. Si una planta está interpretando la luz y un hongo está interpretando la química del suelo, entonces el conocimiento no es un privilegio humano. Es una *práctica compartida*. Y eso cambia la política del taller: ya no soy la autora en sentido romántico, soy una participante más dentro de un sistema de interpretaciones.
+Me interesaba esa idea de un sistema inestable. En física, este desafío habla de la dificultad de predecir cómo se moverán tres cuerpos bajo fuerzas de atracción mutuas: cualquier mínima variación puede alterar toda la trayectoria. Esa metáfora me resultó perfecta para pensar esta curaduría: tres obras que se afectan mutuamente, sin jerarquías, sin un punto fijo de equilibrio.
 
-**CP:** Para terminar: ¿qué es para vos la materia hoy?
+Cada artista trabaja con una materialidad distinta y, a la vez, las tres dialogan en un ecosistema compartido. En ese sentido, el título no remite a un concepto científico cerrado sino, como metáfora, a una condición: la imposibilidad de controlar el movimiento, de anticipar cómo se comportarán las entidades una vez en relación.
 
-**AR:** La materia es lo que se cansa de ser usada y empieza a responder. Es lo que no se deja tratar como recurso. Es lo que se mueve cuando dejás de mirarla. La materia no es lo inerte: es lo que está *en curso*. Respirar, para mí, es eso: estar en curso.
+### Cuerpos que crecen, observan y fluyen
 
----
+#### —¿Cómo se traduce esa idea en el trabajo de Ángel Salazar?
 
-*Agustina Rinaldi trabaja actualmente en una nueva serie de piezas en colaboración con un meliponicultor de la provincia de Misiones, usando ceras de abejas nativas sin aguijón como matriz para archivos de hojas locales. La serie se expondrá en 2026.*
+Ángel trabaja con el hongo ostra, un medio vivo que cambia según el entorno. Lo que se exhibe es una escultura de micelio, acompañada por sensores que registran humedad, temperatura y dióxido de carbono, cuyos datos definen las imágenes que vemos: el hongo decide.
+
+Su escultura, además, dialoga con la memoria y la muerte. El micelio descompone, recicla, metaboliza residuos en vida nueva. En ese sentido, la creación de Ángel es profundamente posthumana: no representa algo, sino que es algo en devenir.
+
+#### —¿Y en el caso de Julieta Tarruabella?
+
+En su instalación, flores naturales son vigiladas por cámaras de seguridad. Cuatro monitores transmiten esa observación: tres se enfocan en las plantas, el cuarto en el espectador. No busca simular la naturaleza, sino tensionar el límite entre vigilancia y sensibilidad, entre la mirada humana y la percepción maquínica. En su obra se evidencia el equilibrio: toda presencia muta, solo que a diferentes ritmos. Las flores se abren y marchitan más rápido que nosotros y, sin embargo, todo cambia.
+
+Lena combina líquidos, motores y sonido en una pieza que, más que crecer, fluye. El espectador percibe el movimiento, las vibraciones, los ecos del agua. En la sala, su trabajo produce un estado casi hipnótico: nos recuerda que también somos entes húmedos, permeables.
+
+#### —¿Qué particularidad aporta la obra de Lena Becerra al conjunto?
+
+Lo que tiene interesante esta pieza es que está muy próxima al tiempo humano porque constantemente algo está pasando. Desde que se montó la muestra, dentro del agua —casi estancada— fueron apareciendo organismos nuevos, visibles y no visibles. Además, se alimenta a sí misma, esta creación no necesita del espectador para continuar. Está siempre viva.
+
+En las tres instalaciones hay procesos abiertos, no cerrados. El micelio crece, las flores se activan, los líquidos vibran.
+
+### El arte como territorio en movimiento
+
+#### —El texto de sala habla de “agencia material” y de obras en devenir…
+
+El proceso lo es todo. La exposición es enteramente procesual, algo poco habitual en el sistema expositivo: aquí las piezas cambian continuamente. No son, van siendo.
+
+La exhibición invita a suspender la mirada antropocéntrica, a ensayar otros modos de atención. No hay un recorrido lineal ni una lectura única.
+
+### El visitante también es parte del sistema
+
+#### —¿Qué tipo de experiencia pensaste para quienes recorren la exposición?
+
+No existen recorridos preestablecidos, sino que se definen por el pulso mismo de la muestra. Los cambios en las obras exhibidas determinan cómo se las abordan. Cuando los capullos están cerrados, por ejemplo, las personas se acercan muchísimo. Cuando las flores se abren o los pétalos caen, la distancia se amplía para abarcar la escena general.
+
+### Pensar el arte como un laboratorio ético
+
+#### —En un mundo atravesado por la inteligencia artificial, la biotecnología y la crisis climática, ¿qué papel puede tener el arte para imaginar nuevos escenarios?
+
+Es la única manera. Creo que el arte puede acercarnos a la construcción de otros imaginarios en un presente donde eso no parece posible. Donde aún rige la dominación de la humanidad por sobre la no humanidad y de quienes tienen poder por sobre los que carecen de él.
+
+El arte se vuelve entonces un acto casi revolucionario: poner en escena otras formas de coexistencia, de cuidado, de relación con los otros—humanos o no—.
+
+### Fotos de prensa por la Fundación Andreani
+
+### Entrevista por Candelaria Penido
+
+![Retrato de Candelaria Penido](/images/uploads/b8f2fc_a1e30138dee742e98881ddfe037f89e2~mv2.png)
+
+Periodista cultural, licenciada en Comunicación y diplomada en Historia del Arte. Escribe sobre el cruce entre la producción artística, ideas y emociones. También es poeta, para convertir la mirada en palabras.

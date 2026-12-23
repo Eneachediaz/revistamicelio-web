@@ -88,7 +88,7 @@ collections:
         value_type: "int"
         min: 1
         required: "{{fields.tipo == 'resena' || fields.tipo == 'ensayoAcademico' || fields.tipo == 'ensayoNarrativo' || fields.tipo == 'entrevista' || fields.tipo == 'narrativa'}}"
-        hint: "Máximos por tipo: reseña 1.000 · ens. académico 8.000 · ens. narrativo 3.500 · entrevista 5.000 · narrativa 3.000. Validado por Zod en el schema."
+        hint: "Máximos por tipo: reseña 1.000 en convocatoria, 2.500 como tope técnico · ens. académico 8.000 · ens. narrativo 3.500 · entrevista 5.000 · narrativa 3.000. Validado por Zod en el schema."
       - label: "Páginas (poesía)"
         name: "paginas"
         widget: "number"
@@ -211,34 +211,3 @@ collections:
       - { label: "Título", name: "titulo", widget: "string" }
       - { label: "Descripción (meta)", name: "descripcion", widget: "text", required: false }
       - { label: "Cuerpo", name: "body", widget: "markdown" }
-
-  # ──────────────────────────────────────────
-  # Bibliografía del sitio (editable)
-  # ──────────────────────────────────────────
-  - name: "creditos"
-    label: "Bibliografía del sitio"
-    label_singular: "Crédito"
-    folder: "src/content/creditos"
-    create: true
-    slug: "{{slug}}"
-    extension: md
-    format: frontmatter
-    summary: "{{obra}} — {{autor}}"
-    sortable_fields: ["orden", "autor", "anio", "tipo"]
-    fields:
-      - { label: "Obra", name: "obra", widget: "string" }
-      - { label: "Autor/a", name: "autor", widget: "string" }
-      - { label: "Año", name: "anio", widget: "number", required: false, value_type: "int", min: 0, max: 2100 }
-      - label: "Tipo"
-        name: "tipo"
-        widget: "select"
-        default: "libro"
-        options:
-          - { label: "Libro",     value: "libro" }
-          - { label: "Video",     value: "video" }
-          - { label: "Artículo",  value: "articulo" }
-          - { label: "Audio",     value: "audio" }
-          - { label: "Sitio web", value: "sitio-web" }
-      - { label: "URL", name: "url", widget: "url", required: false }
-      - { label: "Orden", name: "orden", widget: "number", value_type: "int", default: 0, min: 0, max: 999 }
-      - { label: "Nota", name: "body", widget: "markdown", required: false }

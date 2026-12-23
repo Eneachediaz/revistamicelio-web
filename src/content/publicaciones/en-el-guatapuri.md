@@ -3,7 +3,7 @@ tipo: poesia
 titulo: "En el Guatapurí"
 autor: "Juliana Pardo Rivero"
 fecha: 2023-12-27
-resumen: "Una memoria poética del río Guatapurí, sus sirenas, sus chanclas perdidas y su progresiva sequía."
+resumen: "Cada año se iba secando más el río, y con la sequía se iba todo lo demás."
 portada: "/images/uploads/portada-en-el-guatapuri.jpg"
 paginas: 2
 ---

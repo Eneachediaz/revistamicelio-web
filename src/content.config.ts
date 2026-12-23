@@ -29,7 +29,7 @@ const publicaciones = defineCollection({
     z.object({
       tipo: z.literal("resena"),
       ...basePublication.shape,
-      wordCount: requiredWordCount(1000),
+      wordCount: requiredWordCount(2500),
     }),
     z.object({
       tipo: z.literal("ensayoAcademico"),
@@ -131,26 +131,10 @@ const pages = defineCollection({
   }),
 });
 
-/* ─────────────────────────────────────────────────────────────
-   creditos: bibliografía del sitio (footer)
-   ───────────────────────────────────────────────────────────── */
-const creditos = defineCollection({
-  loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/creditos" }),
-  schema: z.object({
-    obra: z.string(),
-    autor: z.string(),
-    anio: z.number().int().optional(),
-    tipo: z.enum(["libro", "video", "articulo", "audio", "sitio-web"]).default("libro"),
-    url: z.url().optional(),
-    orden: z.number().int().default(0),
-  }),
-});
-
 export const collections = {
   publicaciones,
   listas,
   subtemas,
   sesiones,
   pages,
-  creditos,
 };

@@ -3,10 +3,10 @@ tipo: traduccion
 titulo: "La muerte de la polilla"
 autor: "Marcela del Portillo-Cure"
 fecha: 2023-05-30
-resumen: "Traducción del ensayo de Virginia Woolf sobre una mañana de septiembre, una polilla aleteando contra el cristal y la llegada de la muerte."
+resumen: 'Una traducción del ensayo corto "La muerte de la polilla" de Virginia Woolf.'
 portada: "/images/uploads/portada-la-muerte-de-la-polilla.jpg"
 original: "https://gutenberg.net.au/ebooks12/1203811h.html"
-derechos: "Texto de Virginia Woolf (1942) en dominio público. Traducción al español de Marcela del Portillo-Cure publicada con permiso del comité editorial de Revista Micelio."
+derechos: "Texto de Virginia Woolf (1942), de dominio público. Traducción al español de Marcela del Portillo-Cure."
 ---
 
 ### Virginia Woolf
@@ -39,8 +39,6 @@ La lucha había terminado. La pequeña e insignificante criatura había conocido
 
 ### Traducción por Marcela del Portillo-Cure
 
-<!-- TODO: retrato faltante de Marcela del Portillo-Cure. Subir la foto a
-     public/images/uploads/ y reemplazar este comentario por:
-     ![Retrato de Marcela del Portillo-Cure](/images/uploads/<archivo>) -->
+![Retrato de Marcela del Portillo-Cure](/images/uploads/b8f2fc_0ef1f8194d934176b87e2d2bc33db688~mv2.jpg)
 
 Marcela del Portillo-Cure es filósofa de la Universidad de los Andes, y tiene una maestría en Derechos Humanos del Global Campus of Human Rights. Profesionalmente se ha dedicado a la traducción, el trabajo humanitario y la investigación. Desde niña ha sido aficionada a la escritura creativa. En particular le gusta escribir microcuentos, poemas y haikus. Desde hace más de cuatro años ha estado escribiendo [Haiku for Survival](https://www.instagram.com/haikuforsurvival/), una colección de haikus ecofeministas.

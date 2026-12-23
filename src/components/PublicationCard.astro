@@ -1,64 +1,42 @@
 ---
 import MediaItem from "./MediaItem.astro";
-import Sporangium from "./Sporangium.astro";
-import Hyphae from "./Hyphae.astro";
 import PublicationMeta from "./PublicationMeta.astro";
 
 interface Props {
   post: import("../lib/tipos").Publicacion;
+  headingLevel?: "h2" | "h3";
+  /** Texto normalizado para el buscador del archivo (data-search). */
+  searchText?: string;
 }
 
-const { post } = Astro.props;
+const { post, headingLevel = "h2", searchText } = Astro.props;
 const { data, id } = post;
 const href = `/publicaciones/${id}/`;
+const Heading = headingLevel;
 ---
 
-<article class="group relative grid items-start grid-cols-1 gap-8 py-16 md:grid-cols-[1.6fr_2fr] md:gap-12">
-  <div class="relative">
+<article data-search={searchText} class="group grid grid-cols-1 items-start gap-6 border-t border-[var(--color-border)] py-10 first:border-t-0 first:pt-0 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-10 md:py-12">
+  <a href={href} class="block" tabindex="-1" aria-hidden="true">
     {data.portada ? (
-      <a href={href} class="block">
-        <div class="absolute left-0 top-0 z-10 md:-left-2 md:-top-2" aria-hidden="true">
-          <Sporangium variant="cluster" color="spore" size={28} />
-        </div>
-        <MediaItem
-          src={data.portada}
-          alt={data.titulo}
-          zoom={true}
-          sizes="(min-width: 768px) 38vw, 100vw"
-        />
-      </a>
+      <MediaItem
+        src={data.portada}
+        alt=""
+        zoom={true}
+        sizes="(min-width: 768px) 360px, (min-width: 640px) 40vw, 100vw"
+      />
     ) : (
-      <a href={href} class="block">
-        <div class="relative">
-          <div class="absolute left-0 top-0 z-10 md:-left-2 md:-top-2" aria-hidden="true">
-            <Sporangium variant="cluster" color="spore" size={28} />
-          </div>
-          <div class="media-item" style="aspect-ratio: 3/2;">
-            <div class="grid h-full w-full place-items-center">
-              <span
-                class="font-[family-name:var(--font-display)] text-7xl text-[var(--color-accent)] opacity-40"
-                aria-hidden="true"
-                style="font-variation-settings: 'opsz' 144, 'wonk' 1;"
-              >*</span>
-            </div>
-          </div>
-        </div>
-      </a>
+      <div class="media-item grid place-items-center" style="aspect-ratio: 3/2;">
+        <span class="font-[family-name:var(--font-display)] text-6xl text-[var(--color-ink-muted)] opacity-50">*</span>
+      </div>
     )}
-    <div
-      class="pointer-events-none absolute -bottom-4 -right-4 hidden h-12 w-16 opacity-0 transition duration-500 group-hover:opacity-100 md:block"
-      aria-hidden="true"
-    >
-      <Hyphae variant="branch" color="hyphae" />
-    </div>
-  </div>
+  </a>
 
-  <div class="flex flex-col justify-center">
+  <div>
     <PublicationMeta post={post} />
 
-    <h2
-      class="mb-4 font-[family-name:var(--font-display)]"
-      style="font-size: clamp(1.75rem, 3.5vw, 2.5rem); line-height: 1.1;"
+    <Heading
+      class="mb-2 font-[family-name:var(--font-display)] italic"
+      style="font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.12;"
     >
       <a
         href={href}
@@ -66,20 +44,12 @@ const href = `/publicaciones/${id}/`;
       >
         {data.titulo}
       </a>
-    </h2>
+    </Heading>
 
-    <p class="versalita mb-6">por {data.autor}</p>
+    <p class="mb-0 text-[var(--color-ink-muted)]">{data.autor}</p>
 
     {data.resumen && (
-      <p class="max-w-prose text-lg text-[var(--color-ink)]/90">{data.resumen}</p>
+      <p class="mt-4 mb-0 max-w-prose text-[var(--color-ink)]/90">{data.resumen}</p>
     )}
-
-    <a
-      href={href}
-      class="versalita mt-6 inline-flex w-fit items-center gap-2 no-underline"
-    >
-      <span class="spore-dot" data-size="sm" aria-hidden="true"></span>
-      <span class="text-[var(--color-ink-muted)] transition group-hover:text-[var(--color-accent)]">Leer</span>
-    </a>
   </div>
 </article>

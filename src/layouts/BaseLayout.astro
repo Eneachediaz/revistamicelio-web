@@ -16,7 +16,7 @@ interface Props {
 
 const {
   title,
-  description = "Revista Micelio · ecología oscura, traducción y fabulación especulativa.",
+  description = "Revista Micelio es un proyecto editorial colombiano dedicado a la exploración de historias y figuras más-que-humanas.",
   ogImage = "/images/uploads/portada-collage-violet.jpg",
 } = Astro.props;
 
@@ -60,17 +60,17 @@ const ogImageUrl = new URL(ogImage, Astro.site ?? "https://revistamicelio.com").
     <link rel="alternate" type="application/rss+xml" title={siteName} href="/rss.xml" />
   </head>
   <body>
-    <MycelialBackground opacity={0.16} />
+    <MycelialBackground />
 
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-[var(--color-surface-2)] focus:px-3 focus:py-2 focus:text-sm focus:text-[var(--color-ink)]"
     >
-      Saltar al contenido principal
+      Ir al contenido
     </a>
 
     <Nav />
-    <main id="main" class="container-editorial py-8 md:py-24">
+    <main id="main" class="container-editorial pt-10 md:pt-16">
       <slot />
     </main>
     <Footer />

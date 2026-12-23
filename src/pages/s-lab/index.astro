@@ -2,11 +2,6 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection, render } from "astro:content";
 import SectionDivider from "../../components/SectionDivider.astro";
-import ColumnSet from "../../components/ColumnSet.astro";
-import Column from "../../components/Column.astro";
-import Sporangium from "../../components/Sporangium.astro";
-import SLabLogo from "../../components/SLabLogo.astro";
-import Hyphae from "../../components/Hyphae.astro";
 import { formatSpanishDate } from "../../lib/dates";
 
 const sesiones = (await getCollection("sesiones"))
@@ -19,50 +14,24 @@ const rendered = await Promise.all(
 
 <BaseLayout
   title="s-Lab"
-  description="Laboratorio presencial de traducción experimental de Revista Micelio."
+  description="Laboratorio de traducción inglés-español de Revista Micelio."
 >
-  <header class="pt-8 md:pt-16">
-    <div class="mb-8 flex items-center gap-3">
-      <Sporangium variant="cluster" color="spore" size={32} />
-      <p class="versalita m-0">Laboratorio</p>
+  <header class="mb-14 grid max-w-4xl items-center gap-8 sm:grid-cols-[auto_1fr] md:mb-20 md:gap-12">
+    <img src="/slab-logo.png" alt="" width="160" height="160" class="block w-28 sm:w-40" />
+    <div>
+      <h1 class="mb-6">s-Lab</h1>
+      <p class="lead m-0">Laboratorio de traducción inglés-español</p>
     </div>
-
-    <div class="my-10 max-w-md" aria-hidden="true">
-      <Hyphae variant="branch" color="hyphae" />
-    </div>
-
-    <div class="mb-10">
-      <SLabLogo size="lg" />
-    </div>
-
-    <h1 class="h1-tilt mb-12" style="font-style: italic;">s-Lab</h1>
-    <p class="lead">
-      El s-Lab es el laboratorio presencial de traducción experimental de Revista Micelio.
-      Un espacio donde traducir en conjunto un texto breve —literario, ensayístico, poético—
-      poniendo el cuerpo y la voz en el ejercicio.
-    </p>
   </header>
 
-  <SectionDivider />
+  <section aria-labelledby="convocatoria" class="max-w-3xl">
+    <h2 id="convocatoria" class="section-title mb-8">Convocatoria abierta</h2>
 
-  <section class="space-y-8">
-    <ColumnSet gutter="2rem">
-      <Column span={12} md={9}>
-        <p class="versalita mb-2">Convocatoria abierta</p>
-        <h2
-          class="mb-4"
-          style="font-style: italic; font-size: clamp(1.5rem, 2.5vw, 2rem);"
-        >
-          Laboratorio de traducción inglés-español
-        </h2>
-      </Column>
-    </ColumnSet>
-
-    <div class="prose first-p-lead prose-invert max-w-3xl">
+    <div class="prose prose-invert">
       <p>
         La traducción, nos dice Glissant, es como un arte de la fuga: "una renunciación
         que se consuma". Renunciamos a la equivalencia, a la traducción absoluta, a la
-        transposición. En el arte de traducir, la práctica de la huella (trace) nos
+        transposición. En el arte de traducir, la práctica de la huella (<em>trace</em>) nos
         indica lo incierto, lo amenazado, en oposición a las ideas de totalidad. Es un
         arte de la aproximación, del roce, "una manera de frecuentar la huella". Cuando
         traducimos no conjugamos dos sistemas de transparencia. En cambio, nos
@@ -72,8 +41,11 @@ const rendered = await Promise.all(
       <p>
         Este es un llamado a lxs traductores deseantes de Relación, de bio y
         geopoéticas difractadas en el Caos-mundo, para resistir juntxs al
-        monolingüismo y al antropocentrismo. Revista Micelio lxs invita a
-        participar en el laboratorio presencial Seta-Lab, donde nos aproximaremos
+        monolingüismo y al antropocentrismo. Recibimos la ofrenda de Glissant, la
+        criollización. Nuestra condición es el multilingüismo.
+      </p>
+      <p>
+        Revista Micelio lxs invita a participar en el laboratorio presencial Seta-Lab, donde nos aproximaremos
         al arte de traducir como una práctica experimental colectiva.
       </p>
       <p>
@@ -83,7 +55,7 @@ const rendered = await Promise.all(
       <p>Lugar y fecha por definir.</p>
     </div>
 
-    <div class="prose first-p-lead prose-invert max-w-3xl">
+    <div class="prose prose-invert mt-10">
       <h3>Postulación</h3>
       <ul>
         <li>
@@ -93,7 +65,7 @@ const rendered = await Promise.all(
       </ul>
     </div>
 
-    <div class="prose first-p-lead prose-invert max-w-3xl">
+    <div class="prose prose-invert mt-10">
       <h3>Programa</h3>
       <p><em>seis sesiones</em></p>
       <ul>
@@ -108,49 +80,33 @@ const rendered = await Promise.all(
     </div>
   </section>
 
-  <SectionDivider />
+  {rendered.length > 0 && (
+    <>
+      <SectionDivider />
+      <section aria-labelledby="sesiones">
+        <h2 id="sesiones" class="section-title mb-10">Sesiones</h2>
+        <ol class="border-t border-[var(--color-border)]">
+          {rendered.map(({ s, html: Content }) => (
+            <li class="grid gap-4 border-b border-[var(--color-border)] py-10 md:grid-cols-[12rem_1fr] md:gap-10">
+              <div class="versalita space-y-2">
+                <p class="m-0 text-[var(--color-spore)]">{formatSpanishDate(s.data.fecha)}</p>
+                {s.data.facilitador && <p class="m-0">Facilita: {s.data.facilitador}</p>}
+              </div>
+              <article class="max-w-[64ch]">
+                <h3 class="mb-4 italic">{s.data.titulo}</h3>
+                <p class="mb-6 text-[var(--color-ink)]/90">{s.data.descripcion}</p>
+                {s.data.ejes.length > 0 && (
+                  <p class="versalita mb-6">{s.data.ejes.join(" · ")}</p>
+                )}
+                <div class="prose prose-invert text-base">
+                  <Content />
+                </div>
+              </article>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </>
+  )}
 
-  <section class="space-y-20">
-    {rendered.map(({ s, html: Content }) => (
-      <ColumnSet gutter="2rem">
-        <Column span={12} md={3}>
-          <p class="versalita mb-3">{formatSpanishDate(s.data.fecha)}</p>
-          {s.data.facilitador && (
-            <p class="versalita mb-6">Facilita · {s.data.facilitador}</p>
-          )}
-          {s.data.ejes.length > 0 && (
-            <ul class="versalita flex flex-col gap-y-1">
-              {s.data.ejes.map((eje) => <li>{eje}</li>)}
-            </ul>
-          )}
-        </Column>
-
-        <Column span={12} md={9}>
-          <article>
-            <h2
-              class="mb-4"
-              style="font-style: italic; font-size: clamp(1.5rem, 2.5vw, 2rem);"
-            >
-              {s.data.titulo}
-            </h2>
-            <p class="mb-6 text-[var(--color-ink)]/90">{s.data.descripcion}</p>
-
-            <div class="prose first-p-lead prose-invert text-base">
-              <Content />
-            </div>
-          </article>
-        </Column>
-      </ColumnSet>
-    ))}
-  </section>
-
-  <SectionDivider />
-
-  <aside class="mx-auto max-w-2xl text-center">
-    <h2 class="asterisco-titulo mb-6">¿Cómo participar?</h2>
-    <p class="text-[var(--color-ink)]/90">
-      Las sesiones se anuncian por Instagram (<a href="https://www.instagram.com/revistamicelio/" rel="noopener">@revistamicelio</a>)
-      y se realizan en sede rotativa. La participación es gratuita y abierta. No hace falta experiencia previa en traducción.
-    </p>
-  </aside>
 </BaseLayout>

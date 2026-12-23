@@ -3,7 +3,7 @@ tipo: poesia
 titulo: "Kronosauros"
 autor: "María José Plata"
 fecha: 2023-03-24
-resumen: "Una literata anarco-feminista recuerda un fósil de 110 millones de años en Villa de Leyva y sueña con un kronosauros que nada bajo las torres de su conjunto residencial."
+resumen: "Unx narradorx tiene un encuentro Cretácico, mientras recorre su residencial bogotano."
 portada: "/images/uploads/portada-kronosauros.jpg"
 paginas: 2
 ---
@@ -17,6 +17,8 @@ Esa noche soñé con agua. Nadaba en un azul que me devoraba. Mis ojos solo veí
 Salgo del apartamento a las once de la mañana y subo las escaleras de una torre cuyo número desconozco. Mientras camino, veo las jardineras desocupadas: después de dos décadas de obras frustradas, la administradora decidió deshacerse de varios jardines. Es para que la humedad deje de permear el parqueadero subterráneo. Cortaron las pencas de mi infancia con machetes; solo dejaron la que queda frente a mi cuarto, en uno de los jardines que se pudo conservar. Ya ni siquiera hay pasto donde antes estaban los arbustos de lavanda. Cubrieron los suelos con una lámina de lo que parece papel aluminio y han puesto en el centro del jardín desocupado grandes macetas de cerámica anaranjada en la que crecen arbolillos florales con pocas hojas y tallos delgados.
 
 En el último piso de la torre está el cuarto de máquinas de los ascensores y unas puertas de metal que dan acceso al techo. Siempre son dos y suelen dejar al menos una sin llave; usualmente la que tiene una oxidada escalera de metal firmemente incrustada en el muro del edificio. Termino de subir esa escalera y me tumbo sobre las tejas percudidas: puedo ver los cerros orientales, las casas de colores de los barrios El Codito y La Mariposa y los pisos más altos de algunos edificios en Usaquén.
+
+![Ilustración de un kronosaurio](/images/uploads/b8f2fc_fbcdc9a745054d27aaed575fa40f0c9a~mv2.jpeg)
 
 El cielo está azul y el picante sol que llega antes de la lluvia baña el norte de la ciudad. Recostada sobre las tejas, veo cómo el humo de mi cigarrillo se pierde frente a mis ojos en el aire. Alguna vez hubo arbustos de lavanda en esta tierra, y alguna vez esta misma tierra fue un fértil suelo marino lleno de animales y plantas que nunca conoceré. Imagino el agua con la que soñé entonces, y me preguntó cómo sería si las torres desordenadas de mi conjunto y las calles mal numeradas de mi ciudad se vieran cubiertas por el agua que se fue hace eones. Tal vez por encima de donde ahora está mi cabeza, a la altura de las nubes grises que llegan por el sur, nadó un kronosaurus que nunca vio el suelo de su reino secarse. Yo tampoco sabré qué será de estas tejas en las que fumo, ni del piso terracota, o del gran monte que traza la ciudad.
 

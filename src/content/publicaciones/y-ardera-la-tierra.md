@@ -3,7 +3,7 @@ tipo: ensayoNarrativo
 titulo: "Y arderá la tierra"
 autor: "Carlos Guineo"
 fecha: 2024-07-18
-resumen: "Entre la Biblia que cita su abuela Irene, los cerros en llamas, los páramos que se queman y los frailejones que el poeta acarició, Carlos Guineo escribe una carta a quien ama, en medio de la estación seca de Colombia."
+resumen: '"—Y arderá la tierra, dijo mi abuela Irene mientras veíamos el fuego quemar los cerros en la televisión"'
 portada: "/images/uploads/portada-y-ardera-la-tierra.jpg"
 wordCount: 1500
 ---
@@ -98,9 +98,7 @@ Después de rezarle tanto a mis santos para que no lloviera, de seguir augurios 
 
 ## ¡qué caiga un chaparrón!
 
-<!-- TODO: imagen faltante. Ilustración de María M.
-     URL original: /images/uploads/b8f2fc_5e5bd3f773e248dbbebcd3970ca6f374~mv2.jpeg
-     Subir a public/images/uploads/ y reemplazar este comentario. -->
+![Ilustración de María M](/images/uploads/b8f2fc_5e5bd3f773e248dbbebcd3970ca6f374~mv2.jpeg)
 
 ### Ilustración por [María M](https://www.instagram.com/maria.ms.tt/)S
 
