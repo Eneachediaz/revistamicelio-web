@@ -3,7 +3,7 @@ tipo: poesia
 titulo: "El animal conoce su camino"
 autor: "Ahmad Mohsen"
 fecha: 2024-04-20
-resumen: "Un poema de Ahmad Mohsen que traduce a Gonzalo Romero: el animal conoce su camino pero lo amarran, lo llevan al matadero."
+resumen: "Un poema por Ahmad Mohsen."
 portada: "/images/uploads/b8f2fc_bf84ca0147534788bb15e80e36d4b07a~mv2.png"
 paginas: 1
 ---
@@ -69,5 +69,7 @@ tiene por puertas guillotinas.
 ### Ilustración por [Laura Rojas (Flecha Roja)](https://www.instagram.com/flecharojaa)
 
 ### Poema por Ahmad Mohsen
+
+![Retrato de Ahmad Mohsen](/images/uploads/b8f2fc_75ba259403bc44f584fcbacdfaf46441~mv2.png)
 
 Ahmad Mohsen es poeta, periodista y traductor egipcio. Estudió Filología Hispánica en las universidades de El Cairo y de Salamanca. Vive en Colombia, donde ha trabajado como profesor universitario de lengua y literatura española, tallerista de traducción literaria y literatura árabe, e intérprete simultáneo. Publicó en árabe las traducciones de los libros *Siete maneras de decir manzana* de Benjamín Prado, *La perra* de Pilar Quintana, *Los caídos* de Carlos Manuel Álvarez y *Lo que no tiene nombre* de Piedad Bonnet. En 2022 publicó su primer poemario en español *Libreta del exilio* con Totumo libros.

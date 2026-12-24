@@ -7,7 +7,7 @@
  *
  * Solo actúa sobre imágenes que:
  *   - viven en /images/uploads/
- *   - tienen variantes WebP generadas (portada-* o b8f2fc_*) a 600/900/1200 px
+ *   - tienen variantes WebP generadas a 600/900/1200 px
  *
  * Las imágenes sin variantes se dejan como <img> simple (con loading="lazy" y
  * decoding="async" añadidos si faltan).

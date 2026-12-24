@@ -1,9 +1,5 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import SectionDivider from "../../components/SectionDivider.astro";
-import ColumnSet from "../../components/ColumnSet.astro";
-import Column from "../../components/Column.astro";
-import Sporangium from "../../components/Sporangium.astro";
 import { getCollection, render, type CollectionEntry } from "astro:content";
 
 export async function getStaticPaths() {
@@ -36,58 +32,40 @@ const { Content } = await render(main);
 ---
 
 <BaseLayout title={main.data.titulo} description={main.data.descripcion}>
-  <a href="/listas/" class="versalita spore-trail no-underline hover:text-[var(--color-accent)]">
-    ← Listas
-  </a>
+  <article class="columna-texto">
+    <a href="/listas/" class="link-versalita mb-8">← Listas</a>
 
-  <article class="mt-12">
-    <ColumnSet gutter="2rem">
-      <Column span={12} md={3}>
-        <div class="mb-4 flex items-center gap-2">
-          <Sporangium variant="pair" color="spore" size={16} />
-          <p class="versalita m-0">Lista</p>
-        </div>
-        {main.data.conceptos.length > 0 && (
-          <ul class="versalita flex flex-col gap-y-1">
-            {main.data.conceptos.map((c) => <li>{c}</li>)}
-          </ul>
-        )}
-      </Column>
-
-      <Column span={12} md={9}>
-        <header class="pb-12">
-          <h1 class="h1-tilt mb-6" style="font-style: italic;">{main.data.titulo}</h1>
-          {main.data.descripcion && (
-            <p class="lead">{main.data.descripcion}</p>
-          )}
-        </header>
-
-        <div class="prose first-p-lead prose-invert">
-          <Content />
-        </div>
-      </Column>
-    </ColumnSet>
+    <header class="pb-10">
+      <h1 class="mb-6">{main.data.titulo}</h1>
+      {main.data.descripcion && <p class="lead mb-6">{main.data.descripcion}</p>}
+      {main.data.conceptos.length > 0 && (
+        <p class="versalita m-0">{main.data.conceptos.join(" · ")}</p>
+      )}
+    </header>
 
     {subtemas.length > 0 && (
-      <section class="mt-24">
-        <SectionDivider />
-        <h2 class="asterisco-titulo mb-10 mt-12">Subtemas</h2>
-        <ul class="space-y-6">
+      <nav aria-labelledby="subtemas" class="mb-14 border-y border-[var(--color-border)] py-8">
+        <h2 id="subtemas" class="versalita mb-4" style="font-size: 0.75rem; letter-spacing: 0.14em;">
+          Subtemas
+        </h2>
+        <p class="mb-6">¡Haz clic en estos subtemas para acceder a nuestras listas!</p>
+        <ul class="grid gap-x-10 gap-y-3 sm:grid-cols-2">
           {subtemas.map((s) => (
             <li>
               <a
                 href={`/listas/${main.data.categoria}/${s.data.subtema}/`}
-                class="versalita text-[var(--color-accent)] no-underline hover:text-[var(--color-ink)]"
+                class="font-[family-name:var(--font-display)] text-lg italic no-underline hover:underline"
               >
                 {s.data.titulo}
               </a>
-              {s.data.descripcion && (
-                <p class="mt-1 text-[var(--color-ink)]/80 italic">{s.data.descripcion}</p>
-              )}
             </li>
           ))}
         </ul>
-      </section>
+      </nav>
     )}
+
+    <div class="prose prose-invert">
+      <Content />
+    </div>
   </article>
 </BaseLayout>

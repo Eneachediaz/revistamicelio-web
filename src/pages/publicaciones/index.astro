@@ -1,43 +1,132 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PublicationCard from "../../components/PublicationCard.astro";
-import SectionDivider from "../../components/SectionDivider.astro";
-import Sporangium from "../../components/Sporangium.astro";
-import Hyphae from "../../components/Hyphae.astro";
 import { getCollection } from "astro:content";
 import { byNewest } from "../../lib/sort";
+import { TIPO_LABELS } from "../../lib/tipos";
+import { normalizeSearch } from "../../lib/search";
 
 const posts = (await getCollection("publicaciones")).sort(byNewest);
+
+const searchTextOf = (post: (typeof posts)[number]) =>
+  normalizeSearch(
+    [post.data.titulo, post.data.autor, TIPO_LABELS[post.data.tipo], post.data.resumen ?? ""].join(" "),
+  );
 ---
 
 <BaseLayout
   title="Publicaciones"
-  description="Ensayos, narrativas, poesía, traducciones y reseñas de Revista Micelio."
+  description="Reseñas, ensayos, entrevistas, escritura creativa y traducciones de Revista Micelio."
 >
-  <header class="pt-8 md:pt-16">
-    <div class="mb-8 flex items-center gap-3">
-      <Sporangium variant="cluster" color="spore" size={32} />
-      <p class="versalita m-0">Archivo</p>
-    </div>
-    <h1 class="h1-tilt mb-12" style="font-style: italic;">Publicaciones</h1>
-    <p class="lead">
-      Siete formatos, una línea editorial: pensar la crisis ecológica desde la literatura
-      y la traducción. Todo el contenido está disponible bajo licencia Creative Commons BY-NC 4.0.
+  <header class="mb-10 max-w-3xl md:mb-14">
+    <h1 class="mb-6">Publicaciones</h1>
+    <p class="lead m-0">
+      Reseñas, ensayos, entrevistas, escritura creativa y traducciones.
     </p>
-    <div class="mt-10" aria-hidden="true">
-      <Hyphae variant="trail" color="spore" />
-    </div>
   </header>
 
-  <SectionDivider />
-
-  <div>
-    {posts.map((post) => <PublicationCard post={post} />)}
-  </div>
-
-  {posts.length === 0 && (
-    <p class="text-center text-[var(--color-ink-muted)]">
-      Aún no hay publicaciones. Vuelve pronto, o pasa por el <a href="/admin/">panel editorial</a>.
-    </p>
+  {posts.length > 0 && (
+    <form id="pub-search" role="search" class="mb-12 max-w-xl md:mb-16" hidden>
+      <label for="pub-search-input" class="versalita mb-1 block">Buscar en el archivo</label>
+      <div class="relative">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          class="pointer-events-none absolute left-0 top-1/2 size-5 -translate-y-1/2 text-[var(--color-ink-muted)]"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="6.5" />
+          <line x1="16" y1="16" x2="20.5" y2="20.5" />
+        </svg>
+        <input
+          id="pub-search-input"
+          type="search"
+          name="q"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Título, autor o tipo de texto"
+          aria-describedby="pub-search-status"
+          class="w-full rounded-none border-0 border-b border-[var(--color-border)] bg-transparent py-3 pl-8 pr-2 font-[family-name:var(--font-body)] text-lg text-[var(--color-ink)] transition-colors placeholder:text-[var(--color-ink-muted)] hover:border-[var(--color-ink-muted)] focus:border-[var(--color-accent)] focus:outline-none focus-visible:outline-none"
+        />
+      </div>
+      <p id="pub-search-status" class="versalita mt-3 mb-0 min-h-[1.25rem]" aria-live="polite"></p>
+    </form>
   )}
+
+  {posts.length > 0 ? (
+    <div id="pub-list">
+      {posts.map((post) => <PublicationCard post={post} searchText={searchTextOf(post)} />)}
+    </div>
+  ) : (
+    <p class="text-[var(--color-ink-muted)]">Todavía no hay publicaciones.</p>
+  )}
+
+  <div id="pub-search-empty" class="max-w-xl" hidden>
+    <p class="lead mt-0 mb-4">Ninguna publicación coincide con esa búsqueda.</p>
+    <button type="button" id="pub-search-clear" class="link-versalita cursor-pointer">
+      Borrar búsqueda
+    </button>
+  </div>
 </BaseLayout>
+
+<script>
+  import { normalizeSearch } from "../../lib/search";
+
+  const form = document.getElementById("pub-search") as HTMLFormElement | null;
+  const input = document.getElementById("pub-search-input") as HTMLInputElement | null;
+  const status = document.getElementById("pub-search-status");
+  const empty = document.getElementById("pub-search-empty");
+  const clear = document.getElementById("pub-search-clear");
+  const cards = Array.from(document.querySelectorAll<HTMLElement>("#pub-list [data-search]"));
+
+  if (form && input && status && empty && cards.length > 0) {
+    form.hidden = false;
+
+    const apply = () => {
+      const terms = normalizeSearch(input.value).split(" ").filter(Boolean);
+      let visible = 0;
+
+      for (const card of cards) {
+        const text = card.dataset.search ?? "";
+        const match = terms.every((t) => text.includes(t));
+        card.hidden = !match;
+        // El primer resultado visible no lleva filete ni padding superior.
+        card.style.borderTopWidth = match && visible === 0 ? "0" : "";
+        card.style.paddingTop = match && visible === 0 ? "0" : "";
+        if (match) visible++;
+      }
+
+      if (terms.length === 0) {
+        status.textContent = "";
+      } else {
+        status.textContent = visible === 1 ? "1 resultado" : `${visible} resultados`;
+      }
+      empty.hidden = visible > 0;
+
+      const url = new URL(window.location.href);
+      if (input.value.trim()) url.searchParams.set("q", input.value.trim());
+      else url.searchParams.delete("q");
+      history.replaceState(null, "", url);
+    };
+
+    const initial = new URLSearchParams(window.location.search).get("q");
+    if (initial) {
+      input.value = initial;
+      apply();
+    }
+
+    input.addEventListener("input", apply);
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      input.blur();
+    });
+    clear?.addEventListener("click", () => {
+      input.value = "";
+      apply();
+      input.focus();
+    });
+  }
+</script>

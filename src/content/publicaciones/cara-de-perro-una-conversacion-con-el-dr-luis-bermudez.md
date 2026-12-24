@@ -3,8 +3,8 @@ tipo: entrevista
 titulo: "El modelo experimental más cercano: entrevistamos al cirujano Luis Bermúdez"
 autor: "Micelio Revista"
 fecha: 2023-03-18
-resumen: "Entrevista al cirujano plástico Luis Bermúdez sobre el modelo experimental de trasplante de cara en perros callejeros de la Universidad Nacional, en 2001, y la pregunta por la ética animal que dejó como huella."
-portada: "/images/uploads/b8f2fc_abdacc65d67a43afaeba59aaacb37e23~mv2.jpeg"
+resumen: "Hablamos con el cirujano plástico Luis Bermúdez sobre uno de los primeros experimentos de trasplante facial con perros."
+portada: "/images/uploads/portada-cara-de-perro-una-conversacion-con-el-dr-luis-bermudez.jpg"
 wordCount: 1900
 ---
 

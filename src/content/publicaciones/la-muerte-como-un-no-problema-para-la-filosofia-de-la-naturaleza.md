@@ -4,7 +4,7 @@ citas: APA
 titulo: "La muerte como un no problema para la filosofía de la naturaleza"
 autor: "Nicolás Hernández Díaz"
 fecha: 2024-11-07
-resumen: "Un ensayo sobre cómo la filosofía de la naturaleza —Kant, Schelling, Goethe, Simondon— integra la muerte como un polo inseparable de la vida dentro de su productividad, y por qué no la trata como un problema filosófico."
+resumen: "Nicolás H. D. explora la negligencia de la filosofía de la naturaleza con respecto a lo muerto y lo inanimado, en contraste con lo vivo."
 portada: "/images/uploads/portada-la-muerte-como-un-no-problema-para-la-filosofia-de-la-naturaleza.jpg"
 wordCount: 4000
 ---

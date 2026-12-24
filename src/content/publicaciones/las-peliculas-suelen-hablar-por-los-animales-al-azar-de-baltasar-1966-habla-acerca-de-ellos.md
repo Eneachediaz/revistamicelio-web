@@ -3,7 +3,7 @@ tipo: ensayoNarrativo
 titulo: "Las películas suelen hablar por los animales. Al azar de Baltasar (1966) habla acerca de ellos."
 autor: "Andrés Rubio Krohne"
 fecha: 2023-12-26
-resumen: "Un ensayo sobre la película Au Hasard Balthazar de Robert Bresson, sobre cómo Bresson evita los dos recursos cinematográficos usuales (humanizar al animal o traducirle sus pensamientos) y, justamente por su frialdad, logra que la experiencia de un burro nos resulte más vívida."
+resumen: "Andrés Rubio K. comenta sobre la representación de los animales en el cine a partir de una película de Robert Bresson."
 portada: "/images/uploads/portada-las-peliculas-suelen-hablar-por-los-animales-al-azar-de-baltasar-1966-habla-acerca-de-ellos.jpg"
 wordCount: 2500
 ---

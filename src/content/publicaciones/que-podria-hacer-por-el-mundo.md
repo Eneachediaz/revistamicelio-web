@@ -3,7 +3,7 @@ tipo: poesia
 titulo: "¿Qué podría hacer por el mundo?"
 autor: "Santiago Moná"
 fecha: 2025-08-28
-resumen: "Un poema donde el yo poético fantasea con ser res para servir mejor al mundo que siendo humano."
+resumen: "En este poema, Santiago Moná reflexiona en torno a sus límites como humano y pone sobre la mesa la capacidad de la vaca de generar comunidad."
 portada: "/images/uploads/portada-que-podria-hacer-por-el-mundo.jpg"
 paginas: 1
 ---

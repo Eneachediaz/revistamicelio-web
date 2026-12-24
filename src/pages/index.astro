@@ -3,113 +3,72 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import PublicationCard from "../components/PublicationCard.astro";
 import SectionDivider from "../components/SectionDivider.astro";
-import Sporangium from "../components/Sporangium.astro";
-import Hyphae from "../components/Hyphae.astro";
 import { formatSpanishDate } from "../lib/dates";
 import { byNewest } from "../lib/sort";
 
 const posts = (await getCollection("publicaciones"))
   .sort(byNewest)
-  .slice(0, 3);
+  .slice(0, 4);
 
 const now = new Date();
-const upcomingSessions = (await getCollection("sesiones"))
+const nextSession = (await getCollection("sesiones"))
   .filter((s) => s.data.fecha.valueOf() > now.valueOf())
-  .sort((a, b) => a.data.fecha.valueOf() - b.data.fecha.valueOf());
-const nextSession = upcomingSessions[0] ?? null;
+  .sort((a, b) => a.data.fecha.valueOf() - b.data.fecha.valueOf())[0] ?? null;
 ---
 
 <BaseLayout
   title="Revista Micelio"
-  description="Portal editorial sobre ecología oscura, traducción experimental y fabulación especulativa desde América Latina."
+  description="Revista Micelio es un proyecto editorial colombiano dedicado a la exploración de historias y figuras más-que-humanas."
 >
-  <section class="relative pt-8 pb-20 md:pt-16 md:pb-28">
-    <div class="container-editorial">
-      <div class="mb-8 flex items-center gap-3">
-        <Sporangium variant="cluster" color="spore" size={36} />
-        <p class="versalita m-0">Bienvenide</p>
-      </div>
-
-      <h1
-        class="h1-tilt mb-10 max-w-5xl"
-        style="font-style: italic;"
-      >
-        Lo que crece <em class="text-[var(--color-accent)] not-italic">bajo tierra</em> conecta todo lo que vive arriba.
-      </h1>
-
-      <div class="mb-12 max-w-3xl" aria-hidden="true">
-        <Hyphae variant="branch" color="hyphae" />
-      </div>
-
-      <p class="lead max-w-2xl">
-        Revista Micelio es un portal editorial sobre ecología oscura, traducción
-        experimental y fabulación especulativa desde América Latina. Publicamos
-        ensayos, narrativas, poesía, traducciones y reseñas que piensan la crisis
-        que habitamos.
-      </p>
-    </div>
+  <section class="max-w-3xl pb-4 md:pt-4">
+    <h1 class="mb-6">Bienvenidx</h1>
+    <p class="lead mb-4">
+      Revista Micelio es un proyecto editorial colombiano dedicado a la exploración
+      de historias y figuras más-que-humanas.
+    </p>
+    <a href="/la-revista/" class="link-versalita">Sobre la revista →</a>
   </section>
 
   <SectionDivider />
 
-  <section>
-    <header class="mb-12 flex flex-wrap items-baseline justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <Sporangium variant="cluster" color="spore" size={32} />
-        <h2 class="asterisco-titulo m-0">Novedades editoriales</h2>
-      </div>
-      <a
-        href="/publicaciones/"
-        class="versalita spore-trail no-underline hover:text-[var(--color-accent)]"
-      >
-        Ver todas →
-      </a>
+  <section aria-labelledby="recientes">
+    <header class="mb-10 flex flex-wrap items-baseline justify-between gap-4">
+      <h2 id="recientes" class="section-title">Novedades editoriales</h2>
+      <a href="/publicaciones/" class="link-versalita">Ver todas →</a>
     </header>
 
     <div>
-      {posts.map((post) => <PublicationCard post={post} />)}
+      {posts.map((post) => <PublicationCard post={post} headingLevel="h3" />)}
     </div>
   </section>
 
   <SectionDivider />
 
-  <section>
-    <div class="grid grid-cols-1 gap-10 md:grid-cols-11 md:gap-12">
-      <a href="/s-lab/" class="group block no-underline md:col-span-5">
-        <div class="mb-3 flex items-center gap-2">
-          <Sporangium variant="pair" color="spore" size={18} />
-          <p class="versalita m-0">Próxima sesión</p>
-        </div>
-        <h3
-          class="mb-2 text-[var(--color-ink)] transition group-hover:text-[var(--color-accent)]"
-          style="font-style: italic;"
-        >
-          {nextSession ? nextSession.data.titulo : "s-Lab · Laboratorio de ecotraducción"}
-        </h3>
-        <p class="versalita">
-          {nextSession
-            ? `${formatSpanishDate(nextSession.data.fecha)} · sede rotativa`
-            : "Inscripciones abiertas · escríbenos a revistamicelio@gmail.com"}
-        </p>
-      </a>
+  <section class="grid gap-12 md:grid-cols-2 md:gap-16">
+    <div>
+      <p class="versalita mb-3">s-Lab</p>
+      <h2 class="mb-3 italic" style="font-size: clamp(1.4rem, 2.4vw, 1.85rem);">
+        <a href="/s-lab/" class="text-[var(--color-ink)] no-underline hover:text-[var(--color-accent)]">
+          {nextSession ? nextSession.data.titulo : "Laboratorio de traducción inglés-español"}
+        </a>
+      </h2>
+      <p class="m-0 text-[var(--color-ink-muted)]">
+        {nextSession
+          ? `Próxima sesión: ${formatSpanishDate(nextSession.data.fecha)}.`
+          : "Lugar y fecha por definir."}
+      </p>
+    </div>
 
-      <div class="hidden md:col-span-1 md:flex md:items-center md:justify-center" aria-hidden="true">
-        <div class="h-full w-px bg-[var(--color-border)]"></div>
-      </div>
-
-      <a href="/convocatoria/" class="group block no-underline md:col-span-5">
-        <div class="mb-3 flex items-center gap-2">
-          <Sporangium variant="pair" color="spore" size={18} />
-          <p class="versalita m-0">¿Quieres publicar?</p>
-        </div>
-        <h3
-          class="mb-2 text-[var(--color-ink)] transition group-hover:text-[var(--color-accent)]"
-          style="font-style: italic;"
-        >
+    <div>
+      <p class="versalita mb-3">Qué recibimos</p>
+      <h2 class="mb-3 italic" style="font-size: clamp(1.4rem, 2.4vw, 1.85rem);">
+        <a href="/convocatoria/" class="text-[var(--color-ink)] no-underline hover:text-[var(--color-accent)]">
           Convocatoria abierta
-        </h3>
-        <p class="versalita">Siete formatos · respuesta en 60 días</p>
-      </a>
+        </a>
+      </h2>
+      <p class="m-0 text-[var(--color-ink-muted)]">
+        Todas las personas que deseen publicar en nuestra revista pueden aplicar.
+      </p>
     </div>
   </section>
 </BaseLayout>

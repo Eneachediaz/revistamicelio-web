@@ -3,7 +3,7 @@ tipo: narrativa
 titulo: "Cuentos de Marina"
 autor: "Lina Gabriela Castillo Ortiz"
 fecha: 2023-07-16
-resumen: "Una especulación narrativa sobre Marina, la protagonista de un corto animado de rtvC, que anhela ser ballena y vivir entre aguas mientras la comunidad oceánica debate qué hacer con los humanos."
+resumen: "Un texto especulativo sobre la vida de Marina, la protagonista de un corto animado transmitido por rtvC."
 portada: "/images/uploads/portada-cuentos-de-marina.jpg"
 wordCount: 1300
 ---

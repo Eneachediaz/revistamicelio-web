@@ -1,7 +1,5 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import SectionDivider from "../../components/SectionDivider.astro";
-import Sporangium from "../../components/Sporangium.astro";
 import { getCollection } from "astro:content";
 
 const listas = await getCollection("listas");
@@ -9,51 +7,51 @@ const listas = await getCollection("listas");
 
 <BaseLayout
   title="Listas"
-  description="Directorios bibliográficos categorizados: animales no-humanos, naturaleza y ambiente, fabulación especulativa, cli-fi latinoamericano."
+  description="Listas de referencias textuales y cinematográficas de Revista Micelio."
 >
-  <header class="pt-8 md:pt-16">
-    <div class="mb-8 flex items-center gap-3">
-      <Sporangium variant="cluster" color="spore" size={32} />
-      <p class="versalita m-0">Buqué de referencias</p>
-    </div>
-    <h1 class="h1-tilt mb-12" style="font-style: italic;">Listas</h1>
-    <p class="lead">
-      Cuatro directorios bibliográficos editables desde el <a href="/admin/">panel</a>.
-      Cada lista combina referencias teóricas, ensayos propios y obras que dialogan
-      con el campo editorial de la revista.
-    </p>
+  <header class="mb-14 max-w-3xl md:mb-20">
+    <h1 class="mb-6">Listas de referencias</h1>
+    <p class="lead m-0">textuales y cinematográficas</p>
   </header>
 
-  <SectionDivider />
-
-  <div class="grid gap-16 md:grid-cols-2">
+  <ul class="border-t border-[var(--color-border)]">
     {listas.map((lista) => (
-      <a
-        href={`/listas/${lista.data.categoria}/`}
-        class="group block no-underline"
-      >
-        <h2
-          class="mb-3 text-[var(--color-ink)] group-hover:text-[var(--color-accent)]"
-          style="font-style: italic; font-size: clamp(1.5rem, 2.5vw, 2rem);"
+      <li class="border-b border-[var(--color-border)]">
+        <a
+          href={`/listas/${lista.data.categoria}/`}
+          class="group grid gap-3 py-8 no-underline md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-10 md:py-10"
         >
-          {lista.data.titulo}
-        </h2>
-        {lista.data.descripcion && (
-          <p class="versalita mb-4 line-clamp-2">{lista.data.descripcion}</p>
-        )}
-        {lista.data.conceptos.length > 0 && (
-          <ul class="versalita flex flex-wrap gap-x-3 gap-y-1">
-            {lista.data.conceptos.slice(0, 5).map((c, i) => (
-              <li>
-                {c}{i < Math.min(lista.data.conceptos.length, 5) - 1 && <span class="ml-3 text-[var(--color-accent)]" aria-hidden="true">·</span>}
-              </li>
-            ))}
-          </ul>
-        )}
-        <p class="versalita mt-6 text-[var(--color-accent)] group-hover:text-[var(--color-ink)]">
-          Explorar lista →
-        </p>
-      </a>
+          <h2
+            class="m-0 italic text-[var(--color-ink)] transition group-hover:text-[var(--color-accent)]"
+            style="font-size: clamp(1.5rem, 2.6vw, 2rem);"
+          >
+            {lista.data.titulo}
+          </h2>
+          <div>
+            {lista.data.descripcion && (
+              <p class="m-0 text-[var(--color-ink)]/85">{lista.data.descripcion}</p>
+            )}
+            {lista.data.conceptos.length > 0 && (
+              <p class="versalita mt-4 mb-0">{lista.data.conceptos.slice(0, 5).join(" · ")}</p>
+            )}
+          </div>
+        </a>
+      </li>
     ))}
-  </div>
+  </ul>
+
+  <section class="mt-16 max-w-3xl md:mt-20">
+    <h2 class="section-title mb-4">¡Deja una recomendación!</h2>
+    <p class="lead mb-6">Regálanos una de las flores que recogiste en tu camino.</p>
+    <p>
+      Nuestras listas de referencias son el resultado de espacios compartidos con otros.
+      Recopilamos lecturas propias, y recomendaciones de amigos, profesores y compañeros.
+      Cada una de estas recomendaciones es un regalo y, como regalo, escapa las lógicas
+      capitalistas que contribuyen a la competitividad de los espacios académicos. Además,
+      son el resultado de los caminos intelectuales y políticos que han recorrido las personas
+      que contribuyen a crear este espacio. ¡Ayúdanos a mejorar! Comparte textos o películas
+      que entren dentro del discurso sobre lo más-que-humano.
+    </p>
+    <a href="mailto:revistamicelio@gmail.com" class="link-versalita">revistamicelio@gmail.com</a>
+  </section>
 </BaseLayout>

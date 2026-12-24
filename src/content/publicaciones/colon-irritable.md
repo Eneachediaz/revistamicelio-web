@@ -3,7 +3,7 @@ tipo: poesia
 titulo: "Colon irritable"
 autor: "Catalina Morales"
 fecha: 2025-02-24
-resumen: "Un poema que se pregunta si madurar es aprender a respetar cada vicio en sí mismo, en la voz de una bebedora solitaria."
+resumen: "Un poema sobre el vicio y el cuerpo."
 portada: "/images/uploads/portada-colon-irritable.jpg"
 paginas: 1
 ---
@@ -92,7 +92,7 @@ en el tiempo,
 
 mi vida también.
 
-![Collage de Amaranta Sánchez](/images/uploads/portada-colon-irritable.jpg)
+![Collage de Amaranta Sánchez](/images/uploads/b8f2fc_17d9e71600f84f5f89a0c05b15b597be~mv2.jpg)
 
 ### Collage por Amaranta Sánchez
 

@@ -3,7 +3,7 @@ tipo: entrevista
 titulo: "Encuentros bovinos: una entrevista con Santiago Lemus"
 autor: "Micelio Revista"
 fecha: 2023-09-03
-resumen: "Santiago Lemus, artista plástico y estudiante de Maestría en Conservación y Uso de la Biodiversidad, habla sobre su obra Territorio en Contención y los vínculos interespecie que construye con las vacas del campus de la UNAL."
+resumen: "Entrevistamos a Santiago Lemus, artista plástico de la UNAL, sobre el lugar que ocupan las vacas en su obra."
 portada: "/images/uploads/b8f2fc_c615855c07c040f6857e7bda4d4907a0~mv2.png"
 wordCount: 1700
 ---
@@ -64,7 +64,7 @@ Ahora [en el cuarto capítulo] quiero servirme de membranas para utilizar otras 
 
 Mi punto de partida es el conocimiento de que estas vacas tienen un fin alimenticio, sino iría a un santuario de animales. Como artista me gusta estar en un limbo ético o moral para la exploración. Por esta razón, fue importante el día en que decidí tomar leche de Vainilla.
 
-### Los animalistas suelen hacer énfasis en el momento de reencuentro entre vacas para demostrar la crueldad de la industria láctea. En uno de tus poemas, el yo poético afirma que después de meses de bramar por su becerro, la vaca Macadamia no lo reconoció. ¿Podrías contarnos un poco más sobre esto?
+### Los animalistas suelen hacer énfasis en el momento de reencuentro entre vacas para demostrar la crueldad de la industria láctea. [En uno de tus poemas](https://santiagolemus.com/copia-de-negociacion-en-pasturas), el yo poético afirma que después de meses de bramar por su becerro, la vaca Macadamia no lo reconoció. ¿Podrías contarnos un poco más sobre esto?
 
 La veterinaria y la ganadería suelen separar a las madres de sus crías. Si se hace durante un número determinado de días, se garantiza que no haya una impronta o un reconocimiento más adelante. Hace ocho días Pandora estaba en las mismas: buscando a su becerro. Una vez estaba por fuera del rebaño, cerca de donde ponen a las crías. Estaba mugiendo sin parar porque había parido hace unos días.
 
@@ -72,7 +72,7 @@ Por cierto, esa es otra de las situaciones que me ponen en conflicto. Después d
 
 Las hembras son madres, luego dejan de serlo, luego vuelven a serlo, etc. De tal manera que ser mamás se vuelve un trabajo para dar leche a los humanos. Me gusta generar un vínculo con ellas que no está mediado por la explotación de la industria alimenticia.
 
-### En La bestia y el soberano (2017) trabajas con material orgánico, y haces una escultura de un feto bovino. La obra es muy impactante, ¿qué reacciones ha suscitado?
+### En [*La bestia y el soberano* (2017)](https://santiagolemus.com/la-bestia-y-el-soberano) trabajas con material orgánico, y haces una escultura de un feto bovino. La obra es muy impactante, ¿qué reacciones ha suscitado?
 
 Sí, de hecho eso fue un trabajo en la universidad y la profesora no quiso verlo. Ha sido uno de mis trabajos más controversiales porque la mitad lo odia y la otra mitad lo ama. Una veterinaria, que veía una clase de embriología, decidió darme los embriones. Me dijo que lo utilizara, y en ese momento no tenía la postura que tengo ahora con respecto al uso de la naturaleza. De todas maneras, decidí hacerlo tratando de cuidar la forma como me vinculo con lo animal (tal como he hecho en otros proyectos). Después de crear una imagen, enterré los fetos para no sentir que hacía un uso excesivo de ellos. Hice un *uso en transición*.
 

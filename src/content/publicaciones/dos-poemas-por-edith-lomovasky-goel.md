@@ -3,7 +3,7 @@ tipo: poesia
 titulo: "Dos poemas por Edith Lomovasky-Goel"
 autor: "Edith Lomovasky-Goel"
 fecha: 2025-12-30
-resumen: "Dos poemas de la poeta, ensayista y traductora Edith Lomovasky-Goel, sobre la magia de embellecer, el conjuro y la tierra."
+resumen: "Color local. Despedida."
 portada: "/images/uploads/b8f2fc_b4faecd9431a4009acabae107d0b249a~mv2.png"
 paginas: 2
 ---
@@ -171,6 +171,8 @@ la canción?
 ### Ilustración por [María M](https://www.instagram.com/maria.ms.tt/)S
 
 ### Poemas por Edith Lomovasky-Goel
+
+![Retrato de Edith Lomovasky-Goel](/images/uploads/b8f2fc_71177604f68d4330a2aec0b02258b98d~mv2.png)
 
 Soy poeta, ensayista, traductora y artista plástica, autora de 18 poemarios en español y dos en hebreo. Mi poesía ha sido ampliamente publicada, traducida y premiada. Nací en 1952 en la Argentina, viví en Israel y en Italia; me trasladé a Florianópolis, Brasil, donde resido. Master de Educación Lingüística en Sociedades Multiculturales, ex presidenta de la Asociación Israelí de Escritores en Castellano. Lancé varios proyectos literarios sobre el tema del desplazamiento y la poesía no hegemónica. Estoy profundamente inspirada y comprometida con los estudios culturales y los pueblos del mundo todo.
 

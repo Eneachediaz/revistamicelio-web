@@ -3,7 +3,7 @@ tipo: poesia
 titulo: "Antes de Perfect Days/Profecía"
 autor: "Anónimos (por petición de lx autorx)"
 fecha: 2024-07-18
-resumen: "Dos textos anónimos sobre el cine, la guerra en Palestina, los incendios y los animales, escritos a raíz de la película Perfect Days."
+resumen: '"El recepcionista, guardián del cine, usa tapabocas porque hasta aquí llega el polvo de Gaza"'
 portada: "/images/uploads/portada-antes-de-perfect-days-profecia.jpg"
 paginas: 1
 ---
@@ -15,6 +15,8 @@ paginas: 1
 #### Ethan Hawke
 
 Fumo Piel Roja mientras el cerro se quema a mi lado. El recepcionista, guardián del cine, usa tapabocas porque hasta aquí llega el polvo de Gaza. Los cerros poblados de robles y eucaliptos, especies invasoras, cuentan la historia de Palestina bajo el sol abrasador. Soñábamos cada día con este cielo, desprovisto de nubes, antes de que los cuerpos ardientes bailaran entre las llamas. Un cielo baldío anuncia la migración. También lo hace el vuelo del tororoí. Mi niño ya no tiene lágrimas. A los cuarenta grados tampoco tiene agua. Cántame un conjuro fértil desde Nueva York. Quizás cuando acabe la función, dulces gotas gruesas caigan sobre mi pelo. La sala de cine es la iglesia de mi elección.
+
+![Ilustración de Laura Rojas (Flecha Roja)](/images/uploads/b8f2fc_8845424e033c42f999c43bf7472e6cfc~mv2.png)
 
 ## Profecía
 

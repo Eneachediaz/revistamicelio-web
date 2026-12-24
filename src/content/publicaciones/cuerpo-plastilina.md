@@ -3,10 +3,12 @@ tipo: poesia
 titulo: "Cuerpo plastilina"
 autor: "Alejandra Cubillos Garay"
 fecha: 2025-02-24
-resumen: "Una reflexión sobre el cuerpo como materia maleable, entre la fantasía de la plasticidad y el peso de habitar."
+resumen: "Alejandra reflexiona sobre la materialidad del cuerpo"
 portada: "/images/uploads/portada-cuerpo-plastilina.jpg"
 paginas: 1
 ---
+
+![Ilustración de Alejandra Cubillos Garay](/images/uploads/b8f2fc_cc16177b668d42aaaa792da3a968d4e7~mv2.jpg)
 
 A mí me gusta el cuerpo plastilina, el cuerpo papel, el cuerpo que se derrite, que se deshace, que se desbarata. Un cuerpo que cabe en las manos y no sufre, se puede aplastar, estirar, que se rompe y se pega.
 
