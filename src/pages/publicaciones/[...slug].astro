@@ -34,7 +34,7 @@ const externalHost = (() => {
   description={data.resumen}
   ogImage={data.portada ?? ogFallback}
 >
-  <article class="mx-auto max-w-3xl">
+  <article class="columna-texto">
     <a href="/publicaciones/" class="link-versalita mb-8">← Publicaciones</a>
 
     <header class="pb-10">
@@ -51,7 +51,7 @@ const externalHost = (() => {
         <MediaItem
           src={data.portada}
           alt=""
-          sizes="(min-width: 768px) 720px, 100vw"
+          sizes="(min-width: 768px) 640px, 100vw"
           loading="eager"
           fetchpriority="high"
         />

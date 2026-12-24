@@ -1,25 +1,19 @@
 ---
-/** Logo de Revista Micelio: ilustración original + nombre en tipografía display. */
+/**
+ * Logo de Revista Micelio, a partir de los archivos originales.
+ * `rotulo`: solo el nombre dibujado, en crema (encabezado).
+ * `circulo`: logo completo sobre un círculo blanco (pie de página).
+ */
 interface Props {
-  href?: string;
-  size?: "sm" | "md" | "lg";
-  className?: string;
+  variant?: "rotulo" | "circulo";
 }
-const { href = "/", size = "md", className = "" } = Astro.props;
-
-const dim = { sm: 32, md: 44, lg: 60 }[size];
-const wordSize = { sm: "text-lg", md: "text-xl md:text-2xl", lg: "text-3xl" }[size];
+const { variant = "rotulo" } = Astro.props;
 ---
 
-<a
-  href={href}
-  class:list={["group inline-flex items-center gap-3 no-underline", className]}
-  aria-label="Revista Micelio, inicio"
->
-  <img src="/logo.png" alt="" width={dim} height={dim} class="block shrink-0" />
-  <span
-    class:list={["font-[family-name:var(--font-display)] leading-none text-[var(--color-ink)] transition group-hover:text-[var(--color-accent)]", wordSize]}
-  >
-    Revista <em class="not-italic text-[var(--color-accent)]">Micelio</em>
-  </span>
+<a href="/" class="inline-flex shrink-0 items-center no-underline transition hover:opacity-80" aria-label="Revista Micelio, inicio">
+  {variant === "rotulo" ? (
+    <img src="/logo-rotulo.webp" alt="" width="514" height="240" class="block h-12 w-auto md:h-14" />
+  ) : (
+    <img src="/logo-circulo.webp" alt="" width="320" height="320" class="block size-32 sm:size-36" />
+  )}
 </a>

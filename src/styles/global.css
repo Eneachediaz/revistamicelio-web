@@ -124,6 +124,12 @@ button,
   .container-editorial { padding-inline: 2.5rem; }
 }
 
+/* Columna de lectura: título, imágenes y texto comparten ancho y quedan centrados */
+.columna-texto {
+  margin-inline: auto;
+  max-width: 40rem;
+}
+
 /* Versalita: etiquetas, metadatos y navegación secundaria */
 .versalita {
   font-family: var(--font-sans);
@@ -223,7 +229,7 @@ button,
   --tw-prose-pre-bg: var(--color-surface-2);
   --tw-prose-pre-code: var(--color-ink);
   --tw-prose-invert-body: var(--color-ink);
-  max-width: 64ch;
+  max-width: none;
   font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.15rem);
   line-height: 1.75;
 }
@@ -245,6 +251,11 @@ button,
 
 /* URLs largas usadas como texto de enlace: cortar solo si no caben */
 .prose a { overflow-wrap: anywhere; }
+.prose img[src*="logo-revista-micelio"] {
+  width: 100%;
+  max-width: 24rem;
+  margin-inline: auto;
+}
 
 .prose :where(h2, h3):not(:where([class~=not-prose] *)) {
   font-style: italic;

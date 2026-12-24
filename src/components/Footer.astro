@@ -1,25 +1,14 @@
 ---
 import Logo from "./Logo.astro";
 import SLabLogo from "./SLabLogo.astro";
-import { NAV_ITEMS } from "../lib/nav";
 
 const year = new Date().getFullYear();
 ---
 
 <footer class="mt-24 border-t border-[var(--color-border)] md:mt-32">
-  <div class="container-editorial grid gap-10 py-12 md:grid-cols-[1fr_auto] md:gap-16 md:py-16">
-    <div class="flex flex-wrap items-center gap-8">
-      <Logo size="sm" />
-      <SLabLogo size="sm" />
-    </div>
-
-    <nav aria-label="Pie de página">
-      <ul class="grid grid-cols-2 gap-x-10 sm:grid-cols-3">
-        {NAV_ITEMS.map((item) => (
-          <li><a href={item.href} class="link-versalita">{item.label}</a></li>
-        ))}
-      </ul>
-    </nav>
+  <div class="container-editorial flex items-center justify-center gap-6 py-12 sm:gap-10 md:py-16">
+    <Logo variant="circulo" />
+    <SLabLogo />
   </div>
 
   <div class="container-editorial flex flex-col gap-2 border-t border-[var(--color-border)] py-6 sm:flex-row sm:items-center sm:justify-between">

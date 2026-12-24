@@ -12,7 +12,7 @@ const isActive = (href: string) => {
 <header class="border-b border-[var(--color-border)]">
   <nav aria-label="Navegación principal" class="container-editorial">
     <div class="flex min-h-[4.5rem] items-center justify-between gap-6 md:min-h-[5.5rem]">
-      <Logo size="md" />
+      <Logo />
 
       <ul class="hidden items-center gap-x-6 lg:flex">
         {NAV_ITEMS.map((item) => (
@@ -57,7 +57,7 @@ const isActive = (href: string) => {
       class="fixed inset-0 z-50 hidden flex-col overflow-y-auto bg-[var(--color-bg)] lg:hidden"
     >
       <div class="container-editorial flex min-h-[4.5rem] items-center justify-between gap-6 border-b border-[var(--color-border)]">
-        <Logo size="md" />
+        <Logo />
         <button
           type="button"
           id="nav-close"

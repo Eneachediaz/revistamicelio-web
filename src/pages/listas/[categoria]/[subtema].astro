@@ -27,7 +27,7 @@ const { Content } = await render(entry);
 ---
 
 <BaseLayout title={entry.data.titulo} description={entry.data.descripcion}>
-  <article class="mx-auto max-w-3xl">
+  <article class="columna-texto">
     {hubTitle && (
       <a href={`/listas/${entry.data.categoria}/`} class="link-versalita mb-8">← {hubTitle}</a>
     )}
