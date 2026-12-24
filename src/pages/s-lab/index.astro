@@ -83,18 +83,18 @@ const rendered = await Promise.all(
   {rendered.length > 0 && (
     <>
       <SectionDivider />
-      <section aria-labelledby="sesiones">
+      <section aria-labelledby="sesiones" class="columna-texto">
         <h2 id="sesiones" class="section-title mb-10">Sesiones</h2>
         <ol class="border-t border-[var(--color-border)]">
           {rendered.map(({ s, html: Content }) => (
-            <li class="grid gap-4 border-b border-[var(--color-border)] py-10 md:grid-cols-[12rem_1fr] md:gap-10">
+            <li class="grid gap-4 border-b border-[var(--color-border)] py-10 md:grid-cols-[10rem_1fr] md:gap-8">
               <div class="versalita space-y-2">
                 <p class="m-0 text-[var(--color-spore)]">{formatSpanishDate(s.data.fecha)}</p>
                 {s.data.facilitador && <p class="m-0">Facilita: {s.data.facilitador}</p>}
               </div>
               <article class="max-w-[64ch]">
                 <h3 class="mb-4 italic">{s.data.titulo}</h3>
-                <p class="mb-6 text-[var(--color-ink)]/90">{s.data.descripcion}</p>
+                {s.data.descripcion && <p class="mb-6 text-[var(--color-ink)]/90">{s.data.descripcion}</p>}
                 {s.data.ejes.length > 0 && (
                   <p class="versalita mb-6">{s.data.ejes.join(" · ")}</p>
                 )}

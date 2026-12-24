@@ -123,10 +123,9 @@ wrangler pages deploy dist --project-name revistamicelio-web
 
 ## Convenciones editoriales
 
-- Todos los textos se publican bajo **Creative Commons BY-NC 4.0** salvo acuerdo distinto.
 - Frontmatter obligatorio en cada `.md`/`.mdx`.
 - Las imágenes se suben a `public/images/uploads/` y se referencian con ruta absoluta `/images/uploads/...`.
 
 ## Licencia del código
 
-El código de este repositorio se publica bajo MIT. El contenido editorial (textos, traducciones, etc.) mantiene su licencia original.
+El código de este repositorio se publica bajo MIT. Esa licencia no cubre el contenido editorial (textos, traducciones, imágenes).

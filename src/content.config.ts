@@ -115,7 +115,7 @@ const sesiones = defineCollection({
   schema: z.object({
     titulo: z.string(),
     fecha: z.coerce.date(),
-    descripcion: z.string(),
+    descripcion: z.string().optional(),
     facilitador: z.string().optional(),
     participantes: z.array(z.string()).default([]),
     ejes: z.array(z.string()).default([]),
