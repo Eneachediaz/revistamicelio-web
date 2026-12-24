@@ -1,213 +1,347 @@
-# Sveltia CMS — Revista Micelio
-# Documentación: https://github.com/sveltia/sveltia-cms
+# Panel editorial de Revista Micelio (Sveltia CMS 0.170.4)
+# Documentación: https://sveltiacms.app/en/docs
+#
+# Sveltia no tiene campos condicionales: `required` solo acepta true/false.
+# Por eso hay un formulario por tipo de publicación, todos sobre la misma
+# carpeta. El campo oculto `tipo` identifica a cuál pertenece cada texto.
+# Los campos deben coincidir con src/content.config.ts.
+#
+# OJO: el slug lleva título y autor. Sveltia solo detecta nombres repetidos dentro
+# de cada colección; con el título solo, un ensayo llamado «Piel» sobrescribiría
+# el poema «Piel».
 
 backend:
   name: github
   repo: Eneachediaz/revistamicelio-web
   branch: master
   base_url: https://revistamicelio-web.pages.dev/api/auth
-  open_authoring: false
-  squash_merges: true
+  commit_messages:
+    create: "content: publica {{collection}} «{{slug}}»"
+    update: "content: edita {{collection}} «{{slug}}»"
+    delete: "content: elimina {{collection}} «{{slug}}»"
+    uploadMedia: "content: sube {{path}}"
+    deleteMedia: "content: elimina {{path}}"
 
-# Subida de medios
-media_folder: "public/images/uploads"
-public_folder: "/images/uploads"
+app_title: "Revista Micelio · Panel editorial"
+site_url: https://revistamicelio-web.pages.dev
+logo:
+  src: /favicon.png
 
-# Locale del panel
-locale: es
+media_folder: public/images/uploads
+public_folder: /images/uploads
 
-# Editor
+# Las fotos se convierten a WebP y se reducen al subirlas.
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 1600
+
+# Nombres de archivo sin tildes ni eñes: son la dirección de cada página.
+slug:
+  encoding: ascii
+  clean_accents: true
+
 editor:
   preview: false
 
-# ──────────────────────────────────────────────
-# Publicaciones: 7 tipos con límites y metadatos
-# ──────────────────────────────────────────────
 collections:
-  - name: "publicaciones"
-    label: "Publicaciones"
-    label_singular: "Publicación"
-    folder: "src/content/publicaciones"
-    create: true
-    slug: "{{slug}}"
-    extension: md
-    format: frontmatter
+  # ── Publicaciones ─────────────────────────────────────────
+  - name: resenas
+    label: Reseñas
+    label_singular: Reseña
+    icon: rate_review
+    description: "Hasta 1.000 palabras."
+    folder: &carpeta src/content/publicaciones
+    filter: { field: tipo, value: resena }
+    identifier_field: titulo
+    slug: "{{titulo}}-{{autor}}"
+    preview_path: "publicaciones/{{slug}}"
     summary: "{{titulo}} — {{autor}}"
-    sortable_fields: ["fecha", "titulo", "autor"]
-    view_filters:
-      - label: "Reseñas"
-        field: tipo
-        pattern: "resena"
-      - label: "Ensayos académicos"
-        field: tipo
-        pattern: "ensayoAcademico"
-      - label: "Ensayos narrativos"
-        field: tipo
-        pattern: "ensayoNarrativo"
-      - label: "Entrevistas"
-        field: tipo
-        pattern: "entrevista"
-      - label: "Narrativa"
-        field: tipo
-        pattern: "narrativa"
-      - label: "Poesía"
-        field: tipo
-        pattern: "poesia"
-      - label: "Traducciones"
-        field: tipo
-        pattern: "traduccion"
-    view_groups:
-      - label: "Tipo"
-        field: tipo
+    sortable_fields: &orden
+      fields: [fecha, titulo, autor]
+      default: { field: fecha, direction: descending }
+    thumbnail: portada
     fields:
-      - label: "Tipo de publicación"
-        name: "tipo"
-        widget: "select"
-        default: "ensayoNarrativo"
-        options:
-          - { label: "Reseña (máx. 1.000 palabras)", value: "resena" }
-          - { label: "Ensayo académico (máx. 8.000, MLA/APA)", value: "ensayoAcademico" }
-          - { label: "Ensayo narrativo (máx. 3.500)", value: "ensayoNarrativo" }
-          - { label: "Entrevista (máx. 5.000)", value: "entrevista" }
-          - { label: "Narrativa (máx. 3.000)", value: "narrativa" }
-          - { label: "Poesía (máx. 5 páginas)", value: "poesia" }
-          - { label: "Traducción", value: "traduccion" }
-      - { label: "Título", name: "titulo", widget: "string" }
-      - { label: "Autor/a", name: "autor", widget: "string" }
-      - { label: "Fecha", name: "fecha", widget: "datetime", picker_utc: false, format: "YYYY-MM-DD" }
-      - { label: "Resumen", name: "resumen", widget: "text", required: false }
-      - { label: "Imagen de portada", name: "portada", widget: "image", required: false, multiple: false }
-      - label: "Formato de citas (ensayos académicos)"
-        name: "citas"
-        widget: "select"
-        required: "{{fields.tipo == 'ensayoAcademico'}}"
-        options: ["MLA", "APA"]
-      - label: "Conteo de palabras"
-        name: "wordCount"
-        widget: "number"
-        value_type: "int"
-        min: 1
-        required: "{{fields.tipo == 'resena' || fields.tipo == 'ensayoAcademico' || fields.tipo == 'ensayoNarrativo' || fields.tipo == 'entrevista' || fields.tipo == 'narrativa'}}"
-        hint: "Máximos por tipo: reseña 1.000 en convocatoria, 2.500 como tope técnico · ens. académico 8.000 · ens. narrativo 3.500 · entrevista 5.000 · narrativa 3.000. Validado por Zod en el schema."
-      - label: "Páginas (poesía)"
-        name: "paginas"
-        widget: "number"
-        value_type: "int"
-        required: "{{fields.tipo == 'poesia'}}"
-        min: 1
-        max: 5
-      - label: "URL del texto original (traducciones)"
-        name: "original"
-        widget: "url"
-        required: "{{fields.tipo == 'traduccion'}}"
-      - label: "Metadatos de derechos (traducciones)"
-        name: "derechos"
-        widget: "string"
-        required: "{{fields.tipo == 'traduccion'}}"
-      - { label: "Cuerpo", name: "body", widget: "markdown" }
+      - { name: tipo, widget: hidden, default: resena }
+      - &titulo
+        name: titulo
+        label: Título
+        widget: string
+        hint: "Con el autor/a, forma la dirección de la página, que ya no cambia aunque edites el título."
+      - &autor
+        name: autor
+        label: Autor/a
+        widget: string
+        hint: "Si son varias personas: «Laura Mejía y Nicolás Hernández-Díaz»."
+      - &fecha
+        name: fecha
+        label: Fecha de publicación
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+        default: "{{now}}"
+      - &resumen
+        name: resumen
+        label: Resumen
+        widget: text
+        required: false
+        hint: "Una o dos frases. Aparece en el listado, bajo el título y al compartir el enlace."
+      - &portada
+        name: portada
+        label: Imagen de portada
+        widget: image
+        required: false
+        choose_url: false
+        hint: "Se muestra completa, sin recortes. Mejor de 1.200 px de ancho o más."
+      - &cuerpo
+        name: body
+        label: Texto
+        widget: richtext
+        buttons: [bold, italic, link, heading-two, heading-three, heading-four, quote, bulleted-list, numbered-list]
+        editor_components: [image]
+        hint: "No repitas el título ni la portada. Al final van los créditos, la foto y la biografía del autor/a."
 
-  # ──────────────────────────────────────────
-  # Listas bibliográficas (4 categorías)
-  # ──────────────────────────────────────────
-  - name: "listas"
-    label: "Listas"
-    label_singular: "Lista"
-    folder: "src/content/listas"
+  - name: ensayos-academicos
+    label: Ensayos académicos
+    label_singular: Ensayo académico
+    icon: school
+    description: "Hasta 5.000 palabras, con bibliografía en MLA o APA."
+    folder: *carpeta
+    filter: { field: tipo, value: ensayoAcademico }
+    identifier_field: titulo
+    slug: "{{titulo}}-{{autor}}"
+    preview_path: "publicaciones/{{slug}}"
+    summary: "{{titulo}} — {{autor}}"
+    sortable_fields: *orden
+    thumbnail: portada
+    fields:
+      - { name: tipo, widget: hidden, default: ensayoAcademico }
+      - *titulo
+      - *autor
+      - *fecha
+      - { name: citas, label: Formato de citas, widget: select, options: [MLA, APA] }
+      - *resumen
+      - *portada
+      - *cuerpo
+
+  - name: ensayos-narrativos
+    label: Ensayos narrativos
+    label_singular: Ensayo narrativo
+    icon: history_edu
+    description: "Hasta 3.500 palabras."
+    folder: *carpeta
+    filter: { field: tipo, value: ensayoNarrativo }
+    identifier_field: titulo
+    slug: "{{titulo}}-{{autor}}"
+    preview_path: "publicaciones/{{slug}}"
+    summary: "{{titulo}} — {{autor}}"
+    sortable_fields: *orden
+    thumbnail: portada
+    fields:
+      - { name: tipo, widget: hidden, default: ensayoNarrativo }
+      - *titulo
+      - *autor
+      - *fecha
+      - *resumen
+      - *portada
+      - *cuerpo
+
+  - name: entrevistas
+    label: Entrevistas
+    label_singular: Entrevista
+    icon: forum
+    folder: *carpeta
+    filter: { field: tipo, value: entrevista }
+    identifier_field: titulo
+    slug: "{{titulo}}-{{autor}}"
+    preview_path: "publicaciones/{{slug}}"
+    summary: "{{titulo}} — {{autor}}"
+    sortable_fields: *orden
+    thumbnail: portada
+    fields:
+      - { name: tipo, widget: hidden, default: entrevista }
+      - *titulo
+      - *autor
+      - *fecha
+      - *resumen
+      - *portada
+      - *cuerpo
+
+  - name: narrativa
+    label: Narrativa
+    label_singular: Texto narrativo
+    icon: auto_stories
+    description: "Hasta 3.000 palabras."
+    folder: *carpeta
+    filter: { field: tipo, value: narrativa }
+    identifier_field: titulo
+    slug: "{{titulo}}-{{autor}}"
+    preview_path: "publicaciones/{{slug}}"
+    summary: "{{titulo}} — {{autor}}"
+    sortable_fields: *orden
+    thumbnail: portada
+    fields:
+      - { name: tipo, widget: hidden, default: narrativa }
+      - *titulo
+      - *autor
+      - *fecha
+      - *resumen
+      - *portada
+      - *cuerpo
+
+  - name: poesia
+    label: Poesía
+    label_singular: Poema
+    icon: edit_note
+    description: "Hasta 5 páginas a doble espacio."
+    folder: *carpeta
+    filter: { field: tipo, value: poesia }
+    identifier_field: titulo
+    slug: "{{titulo}}-{{autor}}"
+    preview_path: "publicaciones/{{slug}}"
+    summary: "{{titulo}} — {{autor}}"
+    sortable_fields: *orden
+    thumbnail: portada
+    fields:
+      - { name: tipo, widget: hidden, default: poesia }
+      - *titulo
+      - *autor
+      - *fecha
+      - { name: paginas, label: Páginas, widget: number, value_type: int, min: 1, max: 5, default: 1 }
+      - *resumen
+      - *portada
+      - *cuerpo
+
+  - name: traducciones
+    label: Traducciones
+    label_singular: Traducción
+    icon: translate
+    folder: *carpeta
+    filter: { field: tipo, value: traduccion }
+    identifier_field: titulo
+    slug: "{{titulo}}-{{autor}}"
+    preview_path: "publicaciones/{{slug}}"
+    summary: "{{titulo}} — {{autor}}"
+    sortable_fields: *orden
+    thumbnail: portada
+    fields:
+      - { name: tipo, widget: hidden, default: traduccion }
+      - *titulo
+      - name: autor
+        label: Traductor/a
+        widget: string
+        hint: "Quien escribió el texto original va en «Derechos»."
+      - *fecha
+      - name: original
+        label: Enlace al texto original
+        widget: string
+        type: url
+      - name: derechos
+        label: Derechos
+        widget: string
+        hint: "Autor/a, año y permiso. Por ejemplo: «Texto de Virginia Woolf (1942), de dominio público»."
+      - *resumen
+      - *portada
+      - *cuerpo
+
+  - { divider: true }
+
+  # ── Listas de referencias ─────────────────────────────────
+  - name: listas
+    label: Listas
+    label_singular: Lista
+    icon: list_alt
+    description: "Los cuatro ejes. Las referencias de cada tema están en Subtemas."
+    folder: src/content/listas
+    extension: mdx
     create: false
+    delete: false
+    identifier_field: titulo
     slug: "{{categoria}}"
-    extension: mdx
-    format: frontmatter
     summary: "{{titulo}}"
-    sortable_fields: ["categoria", "titulo"]
-    view_filters:
-      - { label: "Animales no-humanos",     field: categoria, pattern: "animales-no-humanos" }
-      - { label: "Naturaleza y ambiente",   field: categoria, pattern: "naturaleza-ambiente" }
-      - { label: "Fabulación especulativa", field: categoria, pattern: "fabulacion-especulativa" }
-      - { label: "Cli-fi latinoamericano",  field: categoria, pattern: "cli-fi-latinoamericano" }
+    preview_path: "listas/{{slug}}"
     fields:
-      - label: "Categoría"
-        name: "categoria"
-        widget: "select"
-        default: "naturaleza-ambiente"
-        options:
-          - { label: "Animales no-humanos y ética animal", value: "animales-no-humanos" }
-          - { label: "Naturaleza y ambiente",             value: "naturaleza-ambiente" }
-          - { label: "Fabulación especulativa",           value: "fabulacion-especulativa" }
-          - { label: "Cli-fi latinoamericano",            value: "cli-fi-latinoamericano" }
-      - { label: "Título", name: "titulo", widget: "string" }
-      - { label: "Descripción", name: "descripcion", widget: "text", required: false }
-      - { label: "Conceptos clave", name: "conceptos", widget: "list", required: false, default: [] }
-      - { label: "Cuerpo", name: "body", widget: "markdown" }
+      - { name: categoria, label: Categoría, widget: string, readonly: true }
+      - { name: titulo, label: Título, widget: string }
+      - { name: descripcion, label: Descripción, widget: text, required: false }
+      - { name: conceptos, label: Conceptos clave, widget: list, required: false }
+      - { name: body, label: Texto, widget: richtext, required: false }
 
-  # ──────────────────────────────────────────
-  # Subtemas: sub-listas dentro de cada categoría
-  # ──────────────────────────────────────────
-  - name: "subtemas"
-    label: "Subtemas"
-    label_singular: "Subtema"
-    folder: "src/content/subtemas"
-    create: true
+  - name: subtemas
+    label: Subtemas
+    label_singular: Subtema
+    icon: account_tree
+    folder: src/content/subtemas
+    extension: mdx
+    identifier_field: titulo
     slug: "{{categoria}}--{{subtema}}"
-    extension: mdx
-    format: frontmatter
     summary: "{{titulo}}"
-    sortable_fields: ["categoria", "orden", "titulo"]
-    view_filters:
-      - { label: "Animales no-humanos",     field: categoria, pattern: "animales-no-humanos" }
-      - { label: "Naturaleza y ambiente",   field: categoria, pattern: "naturaleza-ambiente" }
-      - { label: "Fabulación especulativa", field: categoria, pattern: "fabulacion-especulativa" }
-      - { label: "Cli-fi latinoamericano",  field: categoria, pattern: "cli-fi-latinoamericano" }
+    sortable_fields: [orden, titulo]
+    view_groups:
+      - { label: Categoría, field: categoria }
     fields:
-      - label: "Categoría"
-        name: "categoria"
-        widget: "select"
-        default: "naturaleza-ambiente"
+      - name: categoria
+        label: Lista a la que pertenece
+        widget: select
         options:
-          - { label: "Animales no-humanos y ética animal", value: "animales-no-humanos" }
-          - { label: "Naturaleza y ambiente",             value: "naturaleza-ambiente" }
-          - { label: "Fabulación especulativa",           value: "fabulacion-especulativa" }
-          - { label: "Cli-fi latinoamericano",            value: "cli-fi-latinoamericano" }
-      - { label: "Subtema (slug)", name: "subtema", widget: "string" }
-      - { label: "Título", name: "titulo", widget: "string" }
-      - { label: "Descripción", name: "descripcion", widget: "text", required: false }
-      - { label: "Orden", name: "orden", widget: "number", value_type: "int", default: 0, min: 0, max: 99 }
-      - { label: "Cuerpo (lista de referencias)", name: "body", widget: "markdown" }
+          - { label: Animales no-humanos y ética animal, value: animales-no-humanos }
+          - { label: Naturaleza y ambiente, value: naturaleza-ambiente }
+          - { label: Fabulación especulativa, value: fabulacion-especulativa }
+          - { label: Latinoamérica y la ficción climática, value: cli-fi-latinoamericano }
+      - { name: titulo, label: Título, widget: string }
+      - name: subtema
+        label: Dirección de la página
+        widget: string
+        pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "Solo minúsculas sin tildes, números y guiones: «lo-real-simbiotico»."]
+        hint: "Minúsculas sin tildes y con guiones: «lo-real-simbiotico». No la cambies después de publicar."
+      - { name: descripcion, label: Descripción, widget: text, required: false }
+      - { name: orden, label: Orden en la lista, widget: number, value_type: int, default: 0, min: 0, max: 99 }
+      - { name: body, label: Referencias, widget: richtext }
 
-  # ──────────────────────────────────────────
-  # Sesiones del s-Lab
-  # ──────────────────────────────────────────
-  - name: "sesiones"
-    label: "s-Lab · Sesiones"
-    label_singular: "Sesión"
-    folder: "src/content/sesiones"
-    create: true
-    slug: "sesion-{{slug}}"
+  - { divider: true }
+
+  # ── s-Lab y páginas ───────────────────────────────────────
+  - name: sesiones
+    label: Sesiones del s-Lab
+    label_singular: Sesión
+    icon: event
+    folder: src/content/sesiones
     extension: mdx
-    format: frontmatter
+    identifier_field: titulo
+    slug: "sesion-{{titulo}}"
     summary: "{{titulo}} — {{fecha}}"
-    sortable_fields: ["fecha", "titulo"]
+    sortable_fields: [fecha, titulo]
     fields:
-      - { label: "Título", name: "titulo", widget: "string" }
-      - { label: "Fecha", name: "fecha", widget: "datetime", picker_utc: false, format: "YYYY-MM-DD" }
-      - { label: "Descripción", name: "descripcion", widget: "text" }
-      - { label: "Facilitador/a", name: "facilitador", widget: "string", required: false }
-      - { label: "Participantes", name: "participantes", widget: "list", required: false, default: [] }
-      - { label: "Ejes temáticos", name: "ejes", widget: "list", required: false, default: [] }
-      - { label: "Cuerpo", name: "body", widget: "markdown" }
+      - { name: titulo, label: Título, widget: string }
+      - { name: fecha, label: Fecha, widget: datetime, type: date, format: YYYY-MM-DD }
+      - { name: descripcion, label: Descripción, widget: text }
+      - { name: facilitador, label: Facilitador/a, widget: string, required: false }
+      - { name: participantes, label: Participantes, widget: list, required: false }
+      - { name: ejes, label: Ejes temáticos, widget: list, required: false }
+      - { name: body, label: Texto, widget: richtext, required: false }
 
-  # ──────────────────────────────────────────
-  # Páginas estáticas (La revista, Convocatoria)
-  # ──────────────────────────────────────────
-  - name: "pages"
-    label: "Páginas"
-    label_singular: "Página"
-    folder: "src/content/pages"
-    create: false
-    slug: "{{slug}}"
+  - name: pages
+    label: Páginas
+    label_singular: Página
+    icon: article
+    description: "La revista y Convocatoria."
+    folder: src/content/pages
     extension: mdx
-    format: frontmatter
+    create: false
+    delete: false
+    identifier_field: titulo
     summary: "{{titulo}}"
+    preview_path: "{{slug}}"
     fields:
-      - { label: "Título", name: "titulo", widget: "string" }
-      - { label: "Descripción (meta)", name: "descripcion", widget: "text", required: false }
-      - { label: "Cuerpo", name: "body", widget: "markdown" }
+      - { name: titulo, label: Título, widget: string }
+      - { name: descripcion, label: Descripción para buscadores, widget: text, required: false }
+      - { name: body, label: Texto, widget: richtext }
+
+# Un campo opcional vacío no se guarda (evita `portada: ""`).
+output:
+  omit_empty_optional_fields: true

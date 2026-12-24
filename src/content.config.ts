@@ -3,14 +3,16 @@ import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 
 /* ─────────────────────────────────────────────────────────────
-   Validación de conteo de palabras como refinamiento Zod
+   Conteo de palabras: opcional. El panel no lo pide; si está en el
+   frontmatter, no puede superar el tope del tipo.
    ───────────────────────────────────────────────────────────── */
-const requiredWordCount = (max: number) =>
+const wordCountUpTo = (max: number) =>
   z
     .number()
     .int()
     .nonnegative()
-    .max(max, { message: `Excede el máximo de ${max} palabras` });
+    .max(max, { message: `Excede el máximo de ${max} palabras` })
+    .optional();
 
 /* ─────────────────────────────────────────────────────────────
    publicaciones: base compartida + discriminator por 'tipo'
@@ -29,28 +31,28 @@ const publicaciones = defineCollection({
     z.object({
       tipo: z.literal("resena"),
       ...basePublication.shape,
-      wordCount: requiredWordCount(2500),
+      wordCount: wordCountUpTo(2500),
     }),
     z.object({
       tipo: z.literal("ensayoAcademico"),
       ...basePublication.shape,
       citas: z.enum(["MLA", "APA"]),
-      wordCount: requiredWordCount(8000),
+      wordCount: wordCountUpTo(8000),
     }),
     z.object({
       tipo: z.literal("ensayoNarrativo"),
       ...basePublication.shape,
-      wordCount: requiredWordCount(3500),
+      wordCount: wordCountUpTo(3500),
     }),
     z.object({
       tipo: z.literal("entrevista"),
       ...basePublication.shape,
-      wordCount: requiredWordCount(5000),
+      wordCount: wordCountUpTo(5000),
     }),
     z.object({
       tipo: z.literal("narrativa"),
       ...basePublication.shape,
-      wordCount: requiredWordCount(3000),
+      wordCount: wordCountUpTo(3000),
     }),
     z.object({
       tipo: z.literal("poesia"),

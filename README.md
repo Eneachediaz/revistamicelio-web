@@ -68,14 +68,23 @@ El panel `/admin` usa **Sveltia CMS** con backend GitHub. El handshake OAuth se 
 
 4. **En desarrollo local** Sveltia detecta automáticamente el endpoint en `localhost` y, si no hay proxy disponible, puede operar contra el repo con un Personal Access Token pegado manualmente en el panel. Para producción usa el OAuth via Function.
 
+## Publicar un texto desde `/admin`
+
+1. Entra a `/admin` e inicia sesión con una cuenta de GitHub que tenga acceso al repositorio.
+2. Elige el tipo de texto en el menú (Reseñas, Ensayos, Entrevistas, Narrativa, Poesía o Traducciones) y crea uno nuevo. Cada formulario pide solo lo que ese tipo necesita.
+3. Escribe el texto. Las imágenes se arrastran o se insertan desde el editor; se reducen y convierten a WebP al subirlas.
+4. Guarda. Eso crea un commit en `master` y Cloudflare publica el sitio en unos minutos. **No hay borradores: guardar es publicar.**
+
+La dirección de cada texto nuevo se forma con el título y el autor (`/publicaciones/<titulo>-<autor>/`), sin tildes. Así dos textos con el mismo título no se pisan.
+
 ## Colecciones de contenido
 
-Las colecciones están definidas en `src/content.config.ts` con **Zod** como capa de validación. Los límites de la convocatoria se enforcen al construir:
+Las colecciones están definidas en `src/content.config.ts` con **Zod** como capa de validación. Los topes de palabras se comprueban al construir solo si el texto trae `wordCount` (el panel no lo pide):
 
 | Tipo | Límite |
 |---|---|
-| Reseña | 1.000 palabras |
-| Ensayo académico | 8.000 palabras + formato MLA/APA |
+| Reseña | 1.000 palabras en convocatoria (tope técnico: 2.500) |
+| Ensayo académico | 5.000 palabras en convocatoria (tope técnico: 8.000) + formato MLA/APA |
 | Ensayo narrativo | 3.500 palabras |
 | Entrevista | 5.000 palabras |
 | Narrativa (ficción) | 3.000 palabras |

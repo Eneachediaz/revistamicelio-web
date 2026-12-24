@@ -28,15 +28,15 @@ There is no lint, formatter, or test command. Do not invent `npm test` / `npm ru
 - `public/admin/` — Sveltia CMS shell + `config.yml`. Served as static, no build step.
 - `functions/api/auth/[action].ts` — Cloudflare Pages Function for `signin` / `callback` / `signout`. Auto-deployed by Pages when `functions/` exists.
 - `public/images/uploads/` — flat directory of media (portadas + inline illustrations). Wix images were downloaded at `w_1200,h_800,al_c,q_90` and saved with their original `b8f2fc_<id>~mv2.<ext>` filename. Reference as `/images/uploads/<file>` in markdown.
-- **Imágenes responsivas**: `portada-*` y `b8f2fc_*` tienen variantes WebP en build time (`-600`, `-900`, `-1200`). Detectado en `MediaItem.astro` (portadas, `<picture>` con srcset) y `rehype-responsive-image.mjs` (imágenes inline markdown/MDX, plugin rehype registrado en `astro.config.mjs`). Sin variantes → `<img>` con `loading="lazy" decoding="async"`. Regenerar con `scripts/generate-portada-variants.mjs`.
+- **Imágenes responsivas**: toda imagen jpg/png/webp de `public/images/uploads/` tiene variantes WebP (`-600`, `-900`, `-1200`). Las genera `scripts/generate-portada-variants.mjs`, que corre solo antes de cada build (`prebuild`), también para lo que se suba desde el panel. Las detectan `MediaItem.astro` (portadas) y `rehype-responsive-image.mjs` (imágenes inline). Sin variantes → `<img>` con `loading="lazy" decoding="async"`.
 
 ## Content authoring rules (enforced at build time)
 
 - All editorial content is Spanish; `lang="es"` is hardcoded in the layout.
-- `publicaciones` frontmatter: `tipo` ∈ `{resena, ensayoAcademico, ensayoNarrativo, entrevista, narrativa, poesia, traduccion}`. The Zod schema enforces the word/page cap; for ensayos académicos, `citas: "MLA" | "APA"` is required. Filename (kebab-case, ASCII, no accents) becomes the slug.
+- `publicaciones` frontmatter: `tipo` ∈ `{resena, ensayoAcademico, ensayoNarrativo, entrevista, narrativa, poesia, traduccion}`. `wordCount` is optional (the CMS does not ask for it) and capped by Zod when present; for ensayos académicos, `citas: "MLA" | "APA"` is required. Filename (kebab-case, ASCII, no accents) becomes the slug.
 - `listas` frontmatter: `categoria` ∈ `{animales-no-humanos, naturaleza-ambiente, fabulacion-especulativa, cli-fi-latinoamericano}`. CMS slug is `{{categoria}}` — filename must equal the categoria.
 - `subtemas` frontmatter: `categoria` (same 4 values), `subtema` (kebab-case), `titulo`, `descripcion`, `orden`. CMS slug is `{{categoria}}--{{subtema}}` (double-dash separator) — filename must match.
-- `sesiones` CMS slug is `sesion-{{slug}}` — keep the `sesion-` prefix on filenames.
+- `sesiones` CMS slug is `sesion-{{titulo}}` — keep the `sesion-` prefix on filenames.
 - `pages` collection has `create: false` in the CMS; only `convocatoria.mdx` and `la-revista.mdx` are managed. Do not add new entries there without updating `src/pages/`.
 - Images: `public/images/uploads/`, referenced as `/images/uploads/...` (per `media_folder` / `public_folder` in `public/admin/config.yml`).
 - Dark mode is forced: `<meta name="color-scheme" content="dark">` in `BaseLayout.astro`. Do not add a light-mode toggle.
@@ -58,7 +58,9 @@ There is no lint, formatter, or test command. Do not invent `npm test` / `npm ru
 ## Things an agent is likely to get wrong
 
 - The tipografía referenced in `package.json` and `src/styles/global.css` is `fraunces` + `source-serif-4` + `inter`. `global.css` importa los archivos multi-axis (`fraunces/full.css`, `source-serif-4/opsz.css`, `inter/opsz.css`) para que los ejes `opsz` y `wonk` declarados en `font-variation-settings` se apliquen realmente; el default (`index.css`) es solo eje `wght`.
-- The discriminated union in `src/content.config.ts` and the form widgets in `public/admin/config.yml` must stay aligned. Adding a `tipo` or `categoria` requires editing both.
+- The discriminated union in `src/content.config.ts` and `public/admin/config.yml` must stay aligned. Sveltia CMS has no conditional fields (`required` only takes booleans; a `"{{…}}"` string counts as always required), so each `tipo` has its own collection over `src/content/publicaciones`, with `filter` and a hidden `tipo` field. Adding a `tipo` means a new schema member, a new collection and a new `TIPO_LABELS` entry.
+- CMS slugs for publicaciones are `{{titulo}}-{{autor}}`. Do not shorten them to the title: the seven collections share a folder and Sveltia only checks duplicates per collection, so a repeated title would overwrite another post.
+- Every CMS collection needs `identifier_field: titulo`; the Sveltia default is `title`, which does not exist here.
 - `output: "static"` — no SSR. Do not add server endpoints under `src/pages/`.
 - `trailingSlash: "ignore"` in `astro.config.mjs` — Astro defaults to append trailing slashes; this repo strips them.
 - `tsconfig.json` extends `astro/tsconfigs/strict`; `npm run check` (astro check) is the type gate — CI runs it.

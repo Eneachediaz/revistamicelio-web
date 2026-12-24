@@ -3,9 +3,12 @@
  * generate-portada-variants.mjs
  *
  * Genera variantes WebP responsivas (600/900/1200 px de ancho) para cada
- * imagen en public/images/uploads/ cuyo basename matchea /^(portada-|b8f2fc_)/.
+ * imagen (jpg, png, webp) de public/images/uploads/, venga de donde venga.
  * Solo emite variantes si el ancho original excede el target (no upscalea)
  * y si la variante aún no existe (idempotente).
+ *
+ * Se ejecuta solo antes de cada `npm run build` (script `prebuild`), de modo que
+ * las imágenes subidas desde /admin también reciben sus variantes.
  *
  * Uso:
  *   node scripts/generate-portada-variants.mjs
@@ -27,7 +30,7 @@ const QUALITY = 78;
 
 const files = fs
   .readdirSync(DIR)
-  .filter((f) => /^(portada-|b8f2fc_)/.test(f) && !/-\d+\.webp$/.test(f));
+  .filter((f) => /\.(jpe?g|png|webp)$/i.test(f) && !/-(600|900|1200)\.webp$/.test(f));
 
 let totalIn = 0;
 let totalOut = 0;
@@ -36,7 +39,14 @@ let skipped = 0;
 
 for (const f of files) {
   const src = path.join(DIR, f);
-  const meta = await sharp(src).metadata();
+  let meta;
+  try {
+    meta = await sharp(src).metadata();
+  } catch (err) {
+    // Una imagen dañada no debe impedir que se publique el resto del sitio.
+    console.warn(`omitida ${f}: ${err.message}`);
+    continue;
+  }
   const inSize = fs.statSync(src).size;
   totalIn += inSize;
   const ext = path.extname(f);

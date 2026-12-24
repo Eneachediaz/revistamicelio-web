@@ -6,6 +6,7 @@
   "description": "Portal editorial de Revista Micelio migrado a Astro + Tailwind v4 + Sveltia CMS",
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "node scripts/generate-portada-variants.mjs",
     "build": "astro build",
     "check": "astro check",
     "preview": "astro preview",
