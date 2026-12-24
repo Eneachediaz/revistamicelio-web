@@ -14,7 +14,7 @@ backend:
   name: github
   repo: Eneachediaz/revistamicelio-web
   branch: master
-  base_url: https://revistamicelio-web.pages.dev/api/auth
+  base_url: https://revistamicelio.com/api/auth
   commit_messages:
     create: "content: publica {{collection}} «{{slug}}»"
     update: "content: edita {{collection}} «{{slug}}»"
@@ -23,7 +23,7 @@ backend:
     deleteMedia: "content: elimina {{path}}"
 
 app_title: "Revista Micelio · Panel editorial"
-site_url: https://revistamicelio-web.pages.dev
+site_url: https://revistamicelio.com
 logo:
   src: /favicon.png
 

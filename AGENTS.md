@@ -48,8 +48,9 @@ There is no lint, formatter, or test command. Do not invent `npm test` / `npm ru
 - Admin at `/admin/` (Sveltia loaded from CDN, no build).
 - Required env: `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` (see `.env.example`). Same values must be set as secrets in the Cloudflare Pages dashboard.
 - GitHub OAuth App callback URL: `https://<host>/api/auth/callback`. The Function reads `url.origin`, so the same function serves dev (`http://localhost:4321`) and prod without changes.
-- `public/admin/config.yml` wires everything: `repo: Eneachediaz/revistamicelio-web`, `branch: master`, `base_url: https://revistamicelio-web.pages.dev/api/auth`. When forking, update this file **and** the README OAuth setup section in lockstep.
-- Cutover a dominio propio (cuando `revistamicelio.com` entre en producción): (1) actualizar la callback URL de la GitHub OAuth App a `https://revistamicelio.com/api/auth/callback`, (2) cambiar `base_url` en `public/admin/config.yml` a `https://revistamicelio.com/api/auth`, (3) sincronizar este archivo y el README en lockstep.
+- `public/admin/config.yml` wires everything: `repo: Eneachediaz/revistamicelio-web`, `branch: master`, `base_url: https://revistamicelio.com/api/auth`. When forking, update this file **and** the README OAuth setup section in lockstep.
+- Dominio propio: `revistamicelio.com` (zona en Cloudflare, registro en Spaceship) apunta a este proyecto de Pages. La callback URL de la GitHub OAuth App es `https://revistamicelio.com/api/auth/callback`; si el dominio cambia, hay que cambiarla junto con `base_url` y `site_url` en `public/admin/config.yml`.
+- `public/_redirects` lleva las direcciones del sitio anterior de Wix (`/post/…`, sublistas) a las actuales. No borrarlo.
 
 ## Deployment
 
